@@ -1,0 +1,3557 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>一年級國語認字遊樂園 × 學習扶助大冒險</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<style>
+:root{
+  --bg:#fff9ec;
+  --card:#ffffff;
+  --ink:#2b2b2b;
+  --p1:#e4572e;
+  --p2:#2e86de;
+  --ok:#2ea44f;
+  --bad:#d63031;
+  --mute:#7f735f;
+  --accent:#ffb703;
+  --pub:#e67e22;
+  --rem:#7c3aed;
+  --rem-soft:#f3e8ff;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{
+  margin:0;
+  padding:0;
+  width:100%;
+  min-height:100dvh;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"BiauKai","DFKai-SB","標楷體","Noto Serif TC",serif;
+  text-align:center;
+  user-select:none;
+  touch-action:manipulation;
+}
+.wrap{
+  max-width:1100px;
+  margin:0 auto;
+  padding:clamp(8px,1.5vw,16px);
+  display:flex;
+  flex-direction:column;
+  min-height:100dvh;
+}
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:10px;
+}
+h1{
+  margin:0;
+  font-size:clamp(20px,3.6vw,31px);
+  color:#3d2c1e;
+  letter-spacing:.03em;
+}
+.tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tool-btn{
+  font-family:inherit;
+  font-size:clamp(14px,2vw,17px);
+  font-weight:700;
+  padding:7px 12px;
+  border-radius:999px;
+  border:2px solid #d8c8a8;
+  background:var(--card);
+  color:var(--ink);
+  cursor:pointer;
+  transition:all .15s;
+}
+.tool-btn:active{transform:scale(.96)}
+.tool-btn.slow-on{background:#fef3c7;border-color:#f59e0b;color:#b45309}
+.tool-btn.bgm-on{background:#e0f2fe;border-color:#0284c7;color:#0369a1}
+.star-pill{
+  font-family:inherit;
+  font-size:clamp(15px,2.2vw,19px);
+  font-weight:700;
+  padding:7px 14px;
+  border-radius:999px;
+  border:3px solid #f59e0b;
+  background:linear-gradient(135deg,#fffbeb,#fef08a);
+  color:#92400e;
+  cursor:pointer;
+  box-shadow:0 3px 0 #d97706;
+}
+.star-pill:active{transform:translateY(2px);box-shadow:0 1px 0 #d97706}
+
+/* 首頁大入口分流卡片 */
+.home-hero-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:12px;
+  margin-bottom:12px;
+}
+.hero-card{
+  font-family:inherit;
+  border-radius:22px;
+  padding:16px 14px;
+  border:4px solid transparent;
+  cursor:pointer;
+  text-align:center;
+  transition:transform .12s,box-shadow .15s;
+  box-shadow:0 5px 12px rgba(0,0,0,.07);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+.hero-card:active{transform:scale(.97)}
+.hero-card .h-icon{font-size:44px;margin-bottom:4px}
+.hero-card h2{margin:2px 0 6px;font-size:clamp(21px,3.2vw,27px)}
+.hero-card p{margin:0;font-size:clamp(15px,2.1vw,18px);line-height:1.45;opacity:.92}
+.hc-textbook{background:linear-gradient(135deg,#fff7ed,#ffedd5);border-color:#f97316;color:#7c2d12}
+.hc-remedial{background:linear-gradient(135deg,#f5f3ff,#ede9fe);border-color:#8b5cf6;color:#4c1d95}
+.hc-shop{background:linear-gradient(135deg,#fefce8,#fef08a);border-color:#eab308;color:#713f12}
+.hero-badge{
+  display:inline-block;
+  margin-top:8px;
+  padding:4px 12px;
+  border-radius:999px;
+  font-size:15px;
+  font-weight:700;
+  background:rgba(255,255,255,.85);
+}
+
+/* 版本與學期切換列 */
+.switcher-box{
+  background:var(--card);
+  border-radius:20px;
+  padding:12px;
+  margin-bottom:10px;
+  border:3px solid #f0e2c6;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+}
+.tab-group{
+  display:inline-flex;
+  background:#f3ead8;
+  padding:4px;
+  border-radius:16px;
+  gap:4px;
+}
+.tab-btn{
+  font-family:inherit;
+  font-size:clamp(17px,2.6vw,22px);
+  font-weight:700;
+  padding:8px 16px;
+  border:none;
+  border-radius:12px;
+  background:transparent;
+  color:#6b5e4c;
+  cursor:pointer;
+  transition:all .15s;
+}
+.tab-btn.active{background:var(--pub);color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.tab-btn.sem.active{background:#2a9d8f}
+
+/* 直式注音排版 */
+.zhuyin-box{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  vertical-align:middle;
+  line-height:1.1;
+}
+.zy-col{
+  display:inline-flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  font-size:0.42em;
+  font-weight:700;
+  color:#1e293b;
+  line-height:1.02;
+  margin-left:4px;
+  position:relative;
+}
+.zy-tone-top{font-size:0.85em;line-height:0.6;margin-bottom:1px}
+.zy-tone-side{
+  position:absolute;
+  right:-0.68em;
+  top:50%;
+  transform:translateY(-50%);
+  font-size:0.9em;
+  font-weight:700;
+}
+.opt .zy-col{font-size:0.78em;margin-left:0}
+.mem-front-zy .zy-col{font-size:0.82em;margin-left:0;margin-right:4px}
+
+/* 學習扶助句子專用右側直式注音 */
+.zc{
+  display:inline-flex;
+  align-items:center;
+  margin:0 3px 0 1px;
+  vertical-align:middle;
+}
+.zy{
+  display:inline-flex;
+  align-items:center;
+  margin-left:2px;
+  font-size:.40em;
+  font-weight:600;
+  color:#334155;
+  line-height:1.02;
+}
+.zb{
+  writing-mode:vertical-rl;
+  text-orientation:upright;
+}
+.tn{
+  font-size:1.05em;
+  font-weight:700;
+  margin-left:1px;
+}
+.hl-target{
+  color:#d9480f;
+  background:rgba(255,212,59,.38);
+  border-radius:8px;
+  padding:0 5px;
+}
+.blank-line{
+  display:inline-block;
+  width:2.3em;
+  border-bottom:4px solid #e8590c;
+  margin:0 5px;
+}
+
+/* 選單畫面 */
+.card{
+  background:var(--card);
+  border-radius:20px;
+  padding:14px 16px;
+  line-height:1.75;
+  font-size:clamp(16px,2.3vw,20px);
+  border:3px solid #f0e2c6;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(175px,1fr));
+  gap:10px;
+  margin-top:12px;
+}
+.lv{
+  font-family:inherit;
+  padding:14px 8px;
+  font-size:21px;
+  font-weight:700;
+  border-radius:18px;
+  background:var(--card);
+  color:var(--ink);
+  border:3px solid #e6d5b8;
+  cursor:pointer;
+  transition:transform .1s,border-color .15s;
+}
+.lv:hover{border-color:var(--pub);transform:translateY(-2px)}
+.lv .lesson-title{display:block;font-size:19px;color:var(--pub);margin-top:2px}
+.lv small{display:block;color:var(--mute);font-size:16px;font-weight:400;letter-spacing:.06em;margin-top:4px}
+
+/* 首頁星空商店預覽櫥窗 */
+.home-shop-panel{
+  background:linear-gradient(135deg,#fffbeb,#fef3c7);
+  border:3px solid #f59e0b;
+  border-radius:24px;
+  padding:16px;
+  margin-top:16px;
+  box-shadow:0 4px 14px rgba(245,158,11,.12);
+}
+.trophy-strip{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+  margin:10px 0;
+}
+.trophy-pill{
+  background:#fff;
+  border:2px solid #fcd34d;
+  border-radius:16px;
+  padding:8px 14px;
+  font-size:18px;
+  font-weight:700;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+.trophy-pill.done{
+  background:linear-gradient(135deg,#fef08a,#fde047);
+  border-color:#d97706;
+  color:#78350f;
+}
+
+/* 認字遊樂園主選單（四步驟入口） */
+.hub-banner{
+  background:linear-gradient(135deg,#fff,#fef9c3);
+  border:3px solid #fde047;
+  border-radius:24px;
+  padding:18px 16px;
+  margin-bottom:14px;
+  box-shadow:0 4px 14px rgba(0,0,0,.05);
+}
+.hub-banner h2{margin:6px 0;font-size:clamp(24px,4.5vw,36px);color:#78350f}
+.diff-bar{
+  display:inline-flex;
+  align-items:center;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px;
+  background:#fff;
+  padding:8px 14px;
+  border-radius:16px;
+  border:2px solid #fcd34d;
+  margin-top:8px;
+  font-size:clamp(16px,2.3vw,20px);
+  font-weight:700;
+}
+.diff-btn{
+  font-family:inherit;
+  font-size:clamp(15px,2.2vw,19px);
+  font-weight:700;
+  padding:6px 14px;
+  border-radius:12px;
+  border:2px solid #e5e7eb;
+  background:#f9fafb;
+  color:#4b5563;
+  cursor:pointer;
+}
+.diff-btn.active{background:#0284c7;color:#fff;border-color:#0284c7}
+
+.modes-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:14px;
+  margin-bottom:14px;
+}
+.mode-card{
+  font-family:inherit;
+  border-radius:24px;
+  padding:20px 14px;
+  border:4px solid transparent;
+  cursor:pointer;
+  text-align:center;
+  transition:transform .12s;
+  box-shadow:0 5px 14px rgba(0,0,0,.06);
+}
+.mode-card:active{transform:scale(.97)}
+.mode-card .icon{font-size:52px;margin-bottom:8px;display:block}
+.mode-card .step-badge{
+  display:inline-block;
+  padding:4px 12px;
+  border-radius:999px;
+  font-size:15px;
+  font-weight:700;
+  color:#fff;
+  margin-bottom:6px;
+}
+.mode-card h3{margin:4px 0 8px;font-size:clamp(22px,3.2vw,28px)}
+.mode-card p{margin:0;font-size:clamp(15px,2.1vw,18px);line-height:1.5;opacity:.9}
+.m1{background:#fef3c7;border-color:#f59e0b;color:#78350f}
+.m1 .step-badge{background:#d97706}
+.m2{background:#e0f2fe;border-color:#0ea5e9;color:#0c4a6e}
+.m2 .step-badge{background:#0284c7}
+.m3{background:#dcfce7;border-color:#22c55e;color:#14532d}
+.m3 .step-badge{background:#16a34a}
+.m4{background:#fee2e2;border-color:#ef4444;color:#7f1d1d}
+.m4 .step-badge{background:#dc2626}
+
+/* 學習扶助關卡分類選單與答題畫面 */
+.rem-banner{
+  background:linear-gradient(135deg,#f5f3ff,#ede9fe);
+  border:3px solid #a78bfa;
+  border-radius:24px;
+  padding:16px;
+  margin-bottom:14px;
+}
+.rem-banner h2{margin:4px 0;font-size:clamp(24px,4vw,34px);color:#4c1d95}
+.rem-toolbar{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+  margin-top:10px;
+}
+.rem-cat-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+  gap:12px;
+  margin-bottom:14px;
+}
+.rem-cat-btn{
+  font-family:inherit;
+  border-radius:20px;
+  padding:14px 16px;
+  border:3px solid #ddd6fe;
+  background:#fff;
+  color:#3b0764;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-align:left;
+  box-shadow:0 4px 10px rgba(124,58,237,.08);
+  transition:transform .12s,border-color .15s;
+}
+.rem-cat-btn:hover{border-color:#8b5cf6;transform:translateY(-2px)}
+.rem-cat-btn:active{transform:scale(.97)}
+.rem-cat-btn.bg0{background:#fff1f2;border-color:#fecdd3}
+.rem-cat-btn.bg1{background:#eff6ff;border-color:#bfdbfe}
+.rem-cat-btn.bg2{background:#ecfdf5;border-color:#a7f3d0}
+.rem-cat-ic{font-size:40px;flex-shrink:0}
+.rem-cat-info{flex:1}
+.rem-cat-name{font-size:21px;font-weight:700;line-height:1.6}
+.rem-cat-meta{font-size:15px;color:#6b7280;margin-top:2px}
+
+/* 學習扶助答題卡片 */
+.rem-quiz-wrap{
+  max-width:760px;
+  width:100%;
+  margin:0 auto;
+}
+.rem-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:clamp(17px,2.5vw,21px);
+  font-weight:700;
+  margin-bottom:8px;
+}
+.rem-bar{
+  height:14px;
+  background:rgba(124,58,237,.15);
+  border-radius:999px;
+  overflow:hidden;
+  margin-bottom:12px;
+}
+.rem-bar i{
+  display:block;
+  height:100%;
+  background:linear-gradient(90deg,#8b5cf6,#ec4899);
+  border-radius:999px;
+  transition:width .35s;
+}
+.rem-mascot{
+  font-size:58px;
+  line-height:1.1;
+  margin-bottom:6px;
+}
+.rem-q-card{
+  background:#fff;
+  border:4px solid #c4b5fd;
+  border-radius:26px;
+  padding:20px 16px;
+  box-shadow:0 6px 0 rgba(124,58,237,.15);
+  margin-bottom:14px;
+}
+.rem-badge{
+  display:inline-block;
+  padding:4px 16px;
+  border-radius:999px;
+  background:#fde68a;
+  color:#78350f;
+  font-size:16px;
+  font-weight:700;
+  margin-bottom:10px;
+}
+.rem-badge.b2{background:#bae6fd;color:#0c4a6e}
+.rem-q-text{
+  font-size:clamp(24px,4.5vw,34px);
+  font-weight:700;
+  line-height:2.1;
+  color:#1f2937;
+}
+.rem-sub-hint{
+  font-size:clamp(17px,2.5vw,21px);
+  color:#6b7280;
+  margin-top:6px;
+}
+.rem-opts{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  margin-bottom:12px;
+}
+.rem-opt{
+  font-family:inherit;
+  font-size:clamp(22px,4vw,30px);
+  font-weight:700;
+  line-height:1.9;
+  padding:12px 16px;
+  border-radius:20px;
+  border:3px solid transparent;
+  color:#1e1b4b;
+  cursor:pointer;
+  box-shadow:0 4px 0 rgba(0,0,0,.14);
+  transition:transform .1s;
+}
+.rem-opt:active:not(:disabled){transform:translateY(3px)}
+.rem-opt.c0{background:#ffe4e6;border-color:#fda4af}
+.rem-opt.c1{background:#e0f2fe;border-color:#7dd3fc}
+.rem-opt.c2{background:#dcfce7;border-color:#86efac}
+.rem-opt.ok{background:#22c55e !important;border-color:#15803d !important;color:#fff !important}
+.rem-opt.no{background:#ef4444 !important;border-color:#b91c1c !important;color:#fff !important}
+.rem-opt:disabled{cursor:default}
+.rem-expl{
+  background:#fffbeb;
+  border:3px solid #fcd34d;
+  border-radius:20px;
+  padding:14px 16px;
+  text-align:left;
+  font-size:clamp(18px,2.7vw,22px);
+  line-height:1.95;
+  margin-top:12px;
+  color:#374151;
+}
+.rem-expl b{color:#d97706}
+.rem-next-wait{
+  opacity:0.58;
+  cursor:not-allowed !important;
+  background:#9ca3af !important;
+  box-shadow:none !important;
+}
+.rev-tag{
+  display:inline-block;
+  background:#fef3c7;
+  color:#92400e;
+  border:2px solid #f59e0b;
+  border-radius:14px;
+  padding:4px 14px;
+  margin:4px;
+  font-size:21px;
+  font-weight:700;
+}
+
+/* 第一步：生字小卡複習 */
+.flash-wrap{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+}
+.flashcard{
+  width:min(92vw,440px);
+  background:#fff;
+  border:5px solid #f59e0b;
+  border-radius:28px;
+  padding:24px 16px;
+  box-shadow:0 8px 20px rgba(0,0,0,.08);
+  cursor:pointer;
+}
+.flash-char{font-size:clamp(90px,20vw,145px);font-weight:700;line-height:1.15;color:#1f2937}
+.flash-word{
+  margin-top:12px;
+  font-size:clamp(30px,6vw,44px);
+  font-weight:700;
+  color:#b45309;
+  background:#fffbeb;
+  padding:10px 18px;
+  border-radius:18px;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+}
+
+/* 第二步：翻牌配對樂 */
+.mem-grid{
+  display:grid;
+  gap:10px;
+  width:100%;
+  max-width:920px;
+  margin:8px auto;
+}
+.mem-card{
+  aspect-ratio:4/3;
+  min-height:84px;
+  border-radius:18px;
+  border:4px solid #38bdf8;
+  background:linear-gradient(135deg,#bae6fd,#7dd3fc);
+  font-family:inherit;
+  font-weight:700;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:6px;
+  transition:transform .15s,background .2s;
+}
+.mem-card.open,.mem-card.matched{
+  background:#fff;
+  border-color:#0284c7;
+}
+.mem-card.matched{
+  background:#dcfce7;
+  border-color:#22c55e;
+  opacity:.85;
+  cursor:default;
+}
+.mem-front-hz{font-size:clamp(38px,7vw,58px);color:#1e293b}
+.mem-front-zy{font-size:clamp(22px,4vw,34px);color:#0369a1;display:flex;align-items:center;gap:6px}
+
+/* 第三步：聽音找字挑戰 */
+.listen-box{
+  background:#fff;
+  border:4px solid #22c55e;
+  border-radius:26px;
+  padding:20px 14px;
+  max-width:860px;
+  width:100%;
+  margin:6px auto;
+}
+.speak-big{
+  font-family:inherit;
+  font-size:clamp(24px,4vw,34px);
+  font-weight:700;
+  padding:14px 28px;
+  border-radius:999px;
+  border:none;
+  background:linear-gradient(135deg,#22c55e,#16a34a);
+  color:#fff;
+  box-shadow:0 5px 0 #15803d;
+  cursor:pointer;
+  margin:8px 0 14px;
+}
+.speak-big:active{transform:translateY(3px);box-shadow:0 2px 0 #15803d}
+.listen-opts{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:14px;
+  max-width:680px;
+  margin:0 auto;
+}
+.l-opt{
+  font-family:inherit;
+  font-size:clamp(46px,9vw,76px);
+  font-weight:700;
+  padding:18px 8px;
+  border-radius:22px;
+  border:4px solid #bbf7d0;
+  background:#f0fdf4;
+  color:#14532d;
+  cursor:pointer;
+}
+.l-opt:active{transform:scale(.96)}
+.l-opt.ok{background:#22c55e;color:#fff;border-color:#15803d}
+.l-opt.no{background:#ef4444;color:#fff;border-color:#b91c1c}
+
+/* 第四步：雙人炸彈對抗賽（題目在中央，左右各一個選字鍵盤） */
+#game{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:8px;
+}
+.score{
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  font-size:clamp(16px,2.4vw,21px);
+  font-weight:700;
+}
+.score div{
+  flex:1;
+  border-radius:14px;
+  padding:8px;
+  background:var(--card);
+  border:3px solid #efe2c8;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+#s1{color:var(--p1);border-color:rgba(228,87,46,.35)}
+#s2{color:var(--p2);border-color:rgba(46,134,222,.35)}
+.battle-arena{
+  display:grid;
+  grid-template-columns:1fr minmax(240px,1.15fr) 1fr;
+  gap:10px;
+  flex:1;
+  align-items:stretch;
+}
+@media (max-width:740px){
+  .battle-arena{
+    grid-template-columns:1fr 1fr;
+  }
+  .center-q{
+    grid-column:1 / -1;
+    order:-1;
+  }
+}
+.center-q{
+  background:linear-gradient(180deg,#ffffff,#fffbeb);
+  border-radius:22px;
+  padding:14px 12px;
+  border:4px solid #f59e0b;
+  box-shadow:0 6px 14px rgba(245,158,11,.12);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:6px;
+}
+.tag{font-size:clamp(16px,2.2vw,20px);color:var(--mute);font-weight:700}
+.word{
+  font-size:clamp(42px,6.5vw,76px);
+  letter-spacing:.08em;
+  font-weight:700;
+  margin:4px 0;
+  line-height:1.25;
+}
+.word b.blank{color:var(--bad);border-bottom:5px solid var(--bad);padding:0 8px}
+.timer{font-size:clamp(17px,2.3vw,22px);font-weight:700;color:#d97706;min-height:26px}
+.msg{min-height:28px;font-size:clamp(17px,2.3vw,22px);font-weight:700;color:#3d2c1e}
+.pl{
+  border-radius:20px;
+  padding:10px;
+  background:var(--card);
+  border:4px solid transparent;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:8px;
+}
+.pl.a{border-color:var(--p1);background:#fffaf8}
+.pl.b{border-color:var(--p2);background:#f7fbff}
+.pl-head{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.pl h2{margin:0;font-size:clamp(18px,2.4vw,23px)}
+.a h2{color:var(--p1)}
+.b h2{color:var(--p2)}
+.stage{
+  position:relative;
+  height:82px;
+  width:82px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.avatar-badge{
+  width:72px;
+  height:72px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:46px;
+  box-shadow:0 4px 10px rgba(0,0,0,.1);
+  transition:filter .2s,transform .2s;
+}
+.a .avatar-badge{background:#ffedd5;border:3px solid var(--p1)}
+.b .avatar-badge{background:#dbeafe;border:3px solid var(--p2)}
+.bomb{position:absolute;left:50%;top:-65px;font-size:56px;transform:translateX(-50%);opacity:0;z-index:4;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+.drop .bomb{animation:fall .45s ease-in forwards}
+@keyframes fall{0%{top:-65px;opacity:1;transform:translateX(-50%) scale(1.2)}85%{top:6px;opacity:1;transform:translateX(-50%) scale(1.35)}100%{top:6px;opacity:0;transform:translateX(-50%) scale(1.5)}}
+.blast::after{content:"💥";position:absolute;left:50%;top:-14px;font-size:96px;transform:translateX(-50%);animation:pop .85s forwards;z-index:5;filter:drop-shadow(0 0 12px #f59e0b)}
+@keyframes pop{0%{transform:translateX(-50%) scale(.2);opacity:1}50%{transform:translateX(-50%) scale(1.6);opacity:1}100%{transform:translateX(-50%) scale(2.3);opacity:0}}
+.pl.boom-shake{animation:panelShake .45s ease-in-out}
+@keyframes panelShake{
+  0%,100%{transform:translate(0,0)}
+  20%{transform:translate(-7px,5px)}
+  40%{transform:translate(7px,-5px)}
+  60%{transform:translate(-6px,-4px)}
+  80%{transform:translate(6px,4px)}
+}
+.burnt .avatar-badge{
+  filter:brightness(0.28) grayscale(100%);
+  background:#333 !important;
+  border-color:#111 !important;
+  animation:shake .45s 2;
+}
+@keyframes shake{25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
+
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1}
+button{font-family:inherit;cursor:pointer}
+.opt{
+  font-size:clamp(30px,5.5vw,52px);
+  font-weight:700;
+  padding:10px 4px;
+  min-height:66px;
+  position:relative;
+  border-radius:16px;
+  background:var(--bg);
+  color:var(--ink);
+  border:3px solid #d5c4a1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.opt:active:not(:disabled){transform:scale(.96)}
+.opt.zy{font-size:clamp(22px,4vw,34px)}
+.opt small{position:absolute;left:8px;top:4px;font-size:13px;color:var(--mute);font-family:sans-serif}
+.opt:disabled{opacity:.38;cursor:not-allowed}
+.opt.ok{background:var(--ok);color:#fff;border-color:var(--ok);opacity:1}
+.opt.no{background:var(--bad);color:#fff;border-color:var(--bad);opacity:1}
+.hold{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:18px 8px;
+  color:var(--mute);
+  font-size:clamp(16px,2.2vw,20px);
+  font-weight:700;
+  background:rgba(255,255,255,.65);
+  border-radius:16px;
+  border:2px dashed #d8c8a8;
+}
+
+.big{
+  font-size:clamp(18px,2.6vw,23px);
+  font-weight:700;
+  padding:10px 24px;
+  border-radius:16px;
+  background:var(--p1);
+  color:#fff;
+  border:none;
+  margin:4px;
+  box-shadow:0 4px 0 rgba(0,0,0,.15);
+}
+.big.b{background:var(--p2)}
+.big.g{background:var(--ok)}
+.big.p{background:var(--rem)}
+
+/* ⭐ 星空寶物兌換商店 */
+.shop-wrap{
+  background:#fff;
+  border-radius:24px;
+  padding:16px;
+  border:4px solid #f59e0b;
+  text-align:center;
+}
+.shop-tabs{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px;
+  margin:10px 0 14px;
+}
+.shop-tab{
+  font-family:inherit;
+  font-size:clamp(16px,2.3vw,20px);
+  font-weight:700;
+  padding:8px 16px;
+  border-radius:999px;
+  border:2px solid #fcd34d;
+  background:#fffbeb;
+  color:#92400e;
+  cursor:pointer;
+}
+.shop-tab.active{background:#f59e0b;color:#fff;border-color:#d97706}
+.shop-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+  gap:12px;
+  margin-bottom:16px;
+}
+.item-card{
+  border-radius:20px;
+  padding:14px 8px;
+  border:3px solid #e5e7eb;
+  background:#f9fafb;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:space-between;
+  transition:all .25s;
+}
+.item-card.locked .item-emoji{
+  filter:grayscale(100%) opacity(0.32);
+  transform:scale(.92);
+}
+.item-card.unlocked{
+  background:linear-gradient(135deg,#fff,#fef9c3);
+  border-color:#f59e0b;
+  box-shadow:0 4px 12px rgba(245,158,11,.2);
+}
+.item-card.unlocked .item-emoji{
+  filter:none;
+  transform:scale(1.06);
+}
+.item-emoji{font-size:56px;margin:4px 0;transition:all .3s}
+.item-name{font-size:19px;font-weight:700;margin:4px 0}
+.buy-btn{
+  font-family:inherit;
+  font-size:16px;
+  font-weight:700;
+  padding:6px 14px;
+  border-radius:999px;
+  border:none;
+  background:#f59e0b;
+  color:#fff;
+  margin-top:6px;
+  cursor:pointer;
+}
+.buy-btn:disabled{background:#d1d5db;color:#6b7280;cursor:default}
+
+/* 特殊集滿大獎展示區 */
+.grand-box{
+  border-radius:22px;
+  padding:16px;
+  border:4px dashed #d1d5db;
+  background:#f3f4f6;
+  margin-top:8px;
+}
+.grand-box.unlocked{
+  border:4px solid #eab308;
+  background:radial-gradient(circle,#fef08a,#fde047,#fef9c3);
+  animation:glowPulse 1.6s infinite alternate;
+}
+@keyframes glowPulse{
+  0%{box-shadow:0 0 12px #facc15,0 0 24px #fde047}
+  100%{box-shadow:0 0 28px #f59e0b,0 0 48px #fef9c3}
+}
+.grand-emoji{font-size:74px;display:inline-block}
+.grand-box.locked .grand-emoji{filter:grayscale(100%) opacity(0.28)}
+.grand-box.unlocked .grand-emoji{animation:sparkleBounce 1.2s infinite ease-in-out}
+@keyframes sparkleBounce{
+  0%,100%{transform:scale(1) rotate(-4deg)}
+  50%{transform:scale(1.16) rotate(4deg)}
+}
+
+/* 頒獎與勝利全螢幕特效 */
+#win,#awardOverlay{
+  position:fixed;
+  inset:0;
+  z-index:40;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  overflow:hidden;
+  padding:20px;
+}
+#win.w0{background:linear-gradient(135deg,#ff9a56,#e4572e,#ffd166)}
+#win.w1{background:linear-gradient(135deg,#56c1ff,#2e86de,#7ee8fa)}
+#win.w2{background:linear-gradient(135deg,#8bd17c,#2ea44f,#ffe066)}
+#awardOverlay{
+  background:radial-gradient(circle,rgba(254,240,138,.96),rgba(245,158,11,.96),rgba(180,83,9,.98));
+  color:#451a03;
+}
+.award-rays{
+  font-size:110px;
+  animation:sparkleBounce 1s infinite ease-in-out;
+  filter:drop-shadow(0 0 24px #fff);
+}
+#win h2{font-size:clamp(34px,7vw,58px);margin:6px 0;text-shadow:0 3px 8px rgba(0,0,0,.35)}
+.conf{position:absolute;top:-40px;font-size:32px;animation:cf linear infinite;pointer-events:none}
+@keyframes cf{to{transform:translateY(110vh) rotate(360deg)}}
+
+/* QR Code 彈窗 */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.55);
+  z-index:35;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+}
+.modal-box{
+  background:#fff;
+  border-radius:24px;
+  padding:20px;
+  max-width:400px;
+  width:100%;
+  text-align:center;
+}
+.modal-box img{width:200px;height:200px;margin:10px auto;display:block;border:2px solid #eee;border-radius:12px}
+.url-row{display:flex;gap:6px;margin:8px 0}
+.url-row input{flex:1;padding:8px 10px;border-radius:10px;border:2px solid #d8c8a8;font-size:14px}
+
+/* 🏆 單機前10名排行榜樣式 */
+.lb-wrap{
+  background:#fff;
+  border-radius:24px;
+  padding:16px;
+  border:4px solid #f97316;
+  max-width:780px;
+  margin:0 auto;
+  text-align:center;
+}
+.lb-form{
+  background:linear-gradient(135deg,#fff7ed,#ffedd5);
+  border:3px solid #fdba74;
+  border-radius:18px;
+  padding:12px;
+  margin:10px auto 14px;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
+}
+.lb-form input{
+  font-family:inherit;
+  font-size:19px;
+  font-weight:700;
+  padding:8px 14px;
+  border-radius:12px;
+  border:2px solid #fb923c;
+  width:190px;
+  text-align:center;
+}
+.lb-list{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  margin:12px 0;
+}
+.lb-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:10px 14px;
+  border-radius:16px;
+  background:#fffbeb;
+  border:2px solid #fde68a;
+  font-size:clamp(17px,2.5vw,21px);
+  font-weight:700;
+}
+.lb-row.top1{background:linear-gradient(135deg,#fef08a,#fde047);border-color:#eab308;box-shadow:0 3px 8px rgba(234,179,8,.25)}
+.lb-row.top2{background:linear-gradient(135deg,#f3f4f6,#e5e7eb);border-color:#9ca3af}
+.lb-row.top3{background:linear-gradient(135deg,#ffedd5,#fed7aa);border-color:#f97316}
+.lb-rank{width:46px;font-size:24px;text-align:center}
+.lb-name{flex:1;text-align:left;padding:0 8px;color:#3d2c1e}
+.lb-score{color:#d97706;white-space:nowrap}
+.lb-meta{font-size:14px;color:#78716c;font-weight:400;margin-left:6px}
+[hidden]{display:none !important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <h1 id="mainTitle">✏️ 一年級國語認字遊樂園</h1>
+    <div class="tools">
+      <button class="star-pill" onclick="openShop()">⭐ <span id="starCount">0</span> 顆星｜星空商店</button>
+      <button class="tool-btn" style="background:#fff7ed;border-color:#fb923c;color:#c2410c" onclick="openLeaderboard()">🏆 排行榜</button>
+      <button class="tool-btn bgm-on" id="bgmBtn" onclick="toggleBgm()">🎵 音樂：首頁晴空</button>
+      <button class="tool-btn" id="voiceBtn" onclick="cycleVoice()" title="切換不同自然語音老師">🗣️ 語音：溫柔女聲</button>
+      <button class="tool-btn" id="zyToggleBtn" onclick="toggleZyDisplay()">🔤 注音：開</button>
+      <button class="tool-btn" id="slowBtn" onclick="toggleSlow()">🐢 慢速唸讀：關</button>
+      <button class="tool-btn" id="sndBtn" onclick="toggleSound()">🔊 音效：開</button>
+      <button class="tool-btn" id="qrBtn" onclick="openQR()">📱 QR Code</button>
+    </div>
+  </div>
+
+  <!-- 畫面1：首頁總覽（課本認字樂園 ＋ 學習扶助關卡 ＋ 星空商店整合） -->
+  <div id="menu">
+    <!-- 三大入口分流區 -->
+    <div class="home-hero-grid">
+      <button class="hero-card hc-textbook" onclick="focusTextbook()">
+        <span class="h-icon">📚</span>
+        <h2>課本生字認字樂園</h2>
+        <p>康軒・南一・翰林（一上／一下）<br>小卡 → 翻牌 → 聽音 → 雙人對抗</p>
+        <span class="hero-badge">👇 下方直接選擇課次</span>
+      </button>
+
+      <button class="hero-card hc-remedial" onclick="openRemedialHub()">
+        <span class="h-icon">🌈</span>
+        <h2>國語學習扶助大冒險</h2>
+        <p>12 大分類題庫（注音、部首、詞義、量詞、連接詞、句意）＋ 錯題複習</p>
+        <span class="hero-badge" id="homeRemBadge">🎯 12 大分類關卡・點此開始</span>
+      </button>
+
+      <button class="hero-card hc-shop" onclick="openShop()">
+        <span class="h-icon">🏪</span>
+        <h2>星空寶物兌換商店</h2>
+        <p>所有闖關星星共用累積！<br>兌換 5 大館寶物解鎖隱藏特殊大獎</p>
+        <span class="hero-badge" id="homeShopBadge">⭐ 已收集 0 / 5 座特殊大獎</span>
+      </button>
+    </div>
+
+    <!-- 課本版本與學期切換 -->
+    <div id="textbookSection">
+      <div class="switcher-box">
+        <div class="tab-group" id="pubTabs">
+          <button class="tab-btn active" onclick="setPub('kangxuan',this)">📘 康軒版</button>
+          <button class="tab-btn" onclick="setPub('nanyi',this)">📗 南一版</button>
+          <button class="tab-btn" onclick="setPub('hanlin',this)">📙 翰林版</button>
+        </div>
+        <div class="tab-group" id="semTabs">
+          <button class="tab-btn sem active" onclick="setSem('1A',this)">115 一年級上學期</button>
+          <button class="tab-btn sem" onclick="setSem('1B',this)">一年級下學期</button>
+        </div>
+      </div>
+      <div class="card">
+        <p style="margin:4px 0">選擇課次後，可依孩子步調進行 <b>① 生字小卡 → ② 翻牌配對 → ③ 聽音找字 → ④ 雙人對抗賽</b>，答對集星星可到星空商店換禮物！</p>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+
+    <!-- 首頁整合：星空寶物商店櫥窗預覽 -->
+    <div class="home-shop-panel">
+      <div style="font-size:clamp(20px,3vw,26px);font-weight:700;color:#92400e">✨ 星空商店・五大寶物館集章進度 ✨</div>
+      <div id="homeNextRewardHint" style="font-size:18px;font-weight:700;color:#b45309;margin:6px 0"></div>
+      <div class="trophy-strip" id="homeTrophyStrip"></div>
+      <button class="big" style="background:#f59e0b;color:#451a03" onclick="openShop()">🛒 進入星空商店兌換寶物</button>
+    </div>
+  </div>
+
+  <!-- 畫面1B：國語學習扶助 12 大分類關卡選單 -->
+  <div id="remHub" hidden>
+    <div class="rem-banner">
+      <div style="font-size:18px;font-weight:700;color:#6d28d9">一年級國語學習扶助・分類題庫闖關</div>
+      <h2>🌈 選擇一個分類關卡開始挑戰！</h2>
+      <p style="margin:4px 0;font-size:18px;color:#4b5563">每答對題目就能賺取星星 ⭐，答錯的題目會自動收進「錯題複習本」喔！</p>
+      <div class="rem-toolbar">
+        <button class="big p" onclick="startRemReview()">📒 錯題複習本（<span id="remWrongCount">0</span> 題）</button>
+        <button class="big" style="background:#f59e0b;color:#451a03" onclick="openShop()">🛒 星空商店</button>
+        <button class="big b" onclick="menu()">🏠 回首頁</button>
+      </div>
+    </div>
+    <div class="rem-cat-grid" id="remCatGrid"></div>
+    <div>
+      <button class="big b" onclick="menu()">⬅ 回首頁</button>
+    </div>
+  </div>
+
+  <!-- 畫面1C：國語學習扶助答題與結果畫面 -->
+  <div id="remQuizView" hidden class="rem-quiz-wrap"></div>
+
+  <!-- 畫面2：單課認字遊樂園主選單（四步驟入口） -->
+  <div id="hub" hidden>
+    <div class="hub-banner">
+      <div style="font-size:18px;font-weight:700;color:#b45309" id="hubSub"></div>
+      <h2 id="hubTitle">歡迎來到國語認字遊樂園！</h2>
+      <p style="margin:4px 0;font-size:18px;color:#57534e" id="hubDesc"></p>
+      <div class="diff-bar">
+        <span>🎴 翻牌難度：</span>
+        <button class="diff-btn active" id="d4" onclick="setDiff(4,this)">🌱 輕鬆關（4組）</button>
+        <button class="diff-btn" id="d6" onclick="setDiff(6,this)">⚔️ 挑戰關（6組）</button>
+        <button class="diff-btn" id="d10" onclick="setDiff(10,this)">🔥 終極挑戰（10組）</button>
+      </div>
+    </div>
+
+    <div class="modes-grid">
+      <button class="mode-card m1" onclick="startFlash()">
+        <span class="icon">📖</span>
+        <span class="step-badge">第一步・暖身</span>
+        <h3>生字小卡複習</h3>
+        <p>點一點生字卡，聽標準讀音、看右側注音與圖示造詞</p>
+      </button>
+      <button class="mode-card m2" onclick="startMemory()">
+        <span class="icon">🃏</span>
+        <span class="step-badge">第二步・配對</span>
+        <h3>翻牌配對樂</h3>
+        <p>把「國字」和「注音＋圖示詞語」配起來，過關賺星星</p>
+      </button>
+      <button class="mode-card m3" onclick="startListen()">
+        <span class="icon">🎧</span>
+        <span class="step-badge">第三步・挑戰</span>
+        <h3>聽音找字挑戰</h3>
+        <p>仔細聽題目唸什麼字，選出正確的國字</p>
+      </button>
+      <button class="mode-card m4" onclick="startBattle()">
+        <span class="icon">💣</span>
+        <span class="step-badge">第四步・對決</span>
+        <h3>雙人炸彈對抗賽</h3>
+        <p>詞語、注音、國字三題型輪流搶答，先拿 10 分過關</p>
+      </button>
+    </div>
+
+    <div>
+      <button class="big b" onclick="menu()">⬅ 回首頁課次總表</button>
+    </div>
+  </div>
+
+  <!-- 畫面3：第一步 生字小卡複習 -->
+  <div id="flashView" hidden class="flash-wrap">
+    <div style="font-size:20px;font-weight:700;color:#b45309" id="flashProgress"></div>
+    <div class="flashcard" onclick="speakCurrentFlash()">
+      <div id="flashMain"></div>
+      <div class="flash-word" id="flashWord"></div>
+      <div style="margin-top:12px;font-size:17px;color:#78716c">👆 點擊卡片再聽一次讀音與詞語</div>
+    </div>
+    <div>
+      <button class="big b" onclick="prevFlash()">⬅ 上一個字</button>
+      <button class="big g" onclick="nextFlash()">下一個字 ➡</button>
+    </div>
+    <button class="tool-btn" onclick="openHub(curLessonIdx)">⬅ 回本課遊樂園</button>
+  </div>
+
+  <!-- 畫面4：第二步 翻牌配對樂 -->
+  <div id="memView" hidden>
+    <div style="font-size:21px;font-weight:700;color:#0369a1;margin-bottom:6px" id="memStatus"></div>
+    <div class="mem-grid" id="memGrid"></div>
+    <div style="margin-top:10px">
+      <button class="big g" onclick="startMemory()">🔄 重新洗牌</button>
+      <button class="tool-btn" onclick="openHub(curLessonIdx)">⬅ 回本課遊樂園</button>
+    </div>
+  </div>
+
+  <!-- 畫面5：第三步 聽音找字挑戰 -->
+  <div id="listenView" hidden>
+    <div class="listen-box">
+      <div style="font-size:20px;font-weight:700;color:#15803d" id="listenProg"></div>
+      <button class="speak-big" onclick="replayListen()">🔊 再聽一次題目</button>
+      <div style="font-size:20px;color:#4b5563;margin-bottom:10px" id="listenHint">請選出聽到的國字：</div>
+      <div class="listen-opts" id="listenOpts"></div>
+      <div class="msg" id="listenMsg" style="margin-top:12px"></div>
+    </div>
+    <button class="tool-btn" onclick="openHub(curLessonIdx)">⬅ 回本課遊樂園</button>
+  </div>
+
+  <!-- 畫面6：第四步 雙人炸彈對抗賽（題目在中央，左右各一個選字鍵盤） -->
+  <div id="game" hidden>
+    <div class="score">
+      <div id="s1"></div>
+      <div id="rd"></div>
+      <div id="s2"></div>
+    </div>
+    <div class="battle-arena">
+      <div class="pl a">
+        <div class="pl-head">
+          <h2>🔴 玩家一・小柴犬</h2>
+          <div class="stage" id="st0"></div>
+        </div>
+        <div id="o1" style="flex:1;display:flex"></div>
+      </div>
+
+      <div class="center-q">
+        <div class="tag" id="tag"></div>
+        <div class="word" id="word"></div>
+        <div class="timer" id="timer"></div>
+        <div class="msg" id="msg"></div>
+        <div style="min-height:48px">
+          <button class="big g" id="nextBtn" hidden onclick="nxt()">下一題 ▶</button>
+        </div>
+      </div>
+
+      <div class="pl b">
+        <div class="pl-head">
+          <h2>🔵 玩家二・小貓咪</h2>
+          <div class="stage" id="st1"></div>
+        </div>
+        <div id="o2" style="flex:1;display:flex"></div>
+      </div>
+    </div>
+    <div><button class="tool-btn" onclick="openHub(curLessonIdx)">⬅ 回本課遊樂園</button></div>
+  </div>
+
+  <!-- 畫面7：⭐ 星空寶物兌換商店 -->
+  <div id="shopView" hidden>
+    <div class="shop-wrap">
+      <h2 style="margin:4px 0;font-size:clamp(24px,4vw,34px);color:#b45309">🏪 星空寶物兌換商店</h2>
+      <p style="margin:4px 0;font-size:18px;color:#78350f">集滿同一類的 <b>5 個普通商品</b>，就會解鎖閃閃發光的<b>隱藏特殊大獎</b>喔！</p>
+      <div class="shop-tabs" id="shopTabs"></div>
+      <div class="shop-grid" id="shopGrid"></div>
+      <div id="grandSlot"></div>
+      <div style="margin-top:14px">
+        <button class="big b" onclick="closeShop()">⬅ 返回遊戲</button>
+        <button class="big g" onclick="menu()">🏠 回首頁</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 畫面8：🏆 單機前10名榮譽排行榜 -->
+  <div id="lbView" hidden>
+    <div class="lb-wrap">
+      <h2 style="margin:4px 0;font-size:clamp(24px,4vw,34px);color:#c2410c">🏆 認字小博士榮譽排行榜（前 10 名）</h2>
+      <p style="margin:4px 0;font-size:17px;color:#78350f">挑戰關卡累積星星與積分，輸入名字就能登上教室英雄榜！</p>
+      <div class="lb-form">
+        <span>👤 登記目前戰績（⭐ <b id="lbCurStars">0</b> 顆星 / 積分 <b id="lbCurPts">0</b>）：</span>
+        <input id="lbNameInput" type="text" maxlength="8" placeholder="輸入你的名字">
+        <button class="big" style="margin:0;padding:8px 18px;font-size:18px" onclick="submitLeaderboardScore()">✍️ 登錄排行榜</button>
+      </div>
+      <div class="lb-list" id="lbList"></div>
+      <div style="margin-top:12px">
+        <button class="big b" onclick="closeLeaderboard()">⬅ 返回遊戲</button>
+        <button class="big g" onclick="menu()">🏠 回首頁</button>
+        <button class="tool-btn" style="margin-left:6px;font-size:14px;color:#9ca3af" onclick="clearLeaderboard()">🗑️ 清空紀錄</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 雙人對戰過關畫面 -->
+<div id="win" hidden></div>
+
+<!-- 集滿特殊商品頒獎特效遮罩 -->
+<div id="awardOverlay" hidden onclick="this.hidden=true">
+  <div id="awardConfetti"></div>
+  <div class="award-rays" id="awardEmoji">👑</div>
+  <h2 style="font-size:clamp(32px,6vw,52px);margin:10px 0;text-align:center" id="awardTitle">🎉 恭喜集滿全套！解鎖特殊大獎！</h2>
+  <p style="font-size:clamp(20px,3.5vw,28px);font-weight:700;margin:6px 0" id="awardDesc"></p>
+  <button class="big g" style="margin-top:16px;font-size:24px" onclick="$('awardOverlay').hidden=true">太棒了！收下寶物 ✨</button>
+</div>
+
+<!-- QR Code 彈窗 -->
+<div id="qrModal" class="modal" hidden onclick="if(event.target===this)this.hidden=true">
+  <div class="modal-box">
+    <h2 style="margin:0 0 6px">📱 教室掃碼連線</h2>
+    <p style="margin:0;color:#666;font-size:15px">貼上分享網址可更新條碼並下載圖片</p>
+    <div class="url-row">
+      <input id="qrInput" type="text" placeholder="貼上遊戲網址...">
+      <button class="tool-btn" onclick="updateQR()">更新</button>
+    </div>
+    <img id="qrImg" alt="QR Code" crossorigin="anonymous">
+    <div>
+      <button class="big g" onclick="downloadQR()">⬇️ 下載 QR Code</button>
+      <button class="big b" onclick="$('qrModal').hidden=true">關閉</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ========== 1. 課本三版本生字庫 ==========
+const DB = {
+  kangxuan: {
+    name: "康軒版",
+    "1A": [
+      {
+        "title": "第0課 國字真簡單",
+        "items": [
+          ["一","ㄧ","＿、二、三","1️⃣","一個"],
+          ["二","ㄦˋ","一、＿、三","2️⃣","兩隻"],
+          ["三","ㄙㄢ","一、二、＿","3️⃣","三天"],
+          ["四","ㄙˋ","＿個朋友","4️⃣","四個"],
+          ["五","ㄨˇ","＿顏六色","5️⃣","五個"],
+          ["六","ㄌㄧㄡˋ","＿朵小花","6️⃣","六朵"],
+          ["七","ㄑㄧ","＿彩顏色","7️⃣","七彩"],
+          ["八","ㄅㄚ","＿隻小鳥","8️⃣","八隻"],
+          ["九","ㄐㄧㄡˇ","＿顆星星","9️⃣","九顆"],
+          ["十","ㄕˊ","＿個手指","🔟","十個"]
+        ]
+      },
+      {
+        "title": "第1課 拍拍手",
+        "items": [
+          ["拍","ㄆㄞ","＿拍手","👏","拍拍手"],
+          ["手","ㄕㄡˇ","拍拍＿","✋","小手"],
+          ["左","ㄗㄨㄛˇ","＿邊右邊","⬅️","左手"],
+          ["右","ㄧㄡˋ","左邊＿邊","➡️","右手"],
+          ["你","ㄋㄧˇ","＿好嗎","😊","你好"],
+          ["他","ㄊㄚ","＿是同學","👦","他們"],
+          ["也","ㄧㄝˇ","我＿拍手","➕","也是"],
+          ["上","ㄕㄤˋ","向＿看","⬆️","上面"],
+          ["下","ㄒㄧㄚˋ","向＿看","⬇️","下面"]
+        ]
+      },
+      {
+        "title": "第2課 這是誰的",
+        "items": [
+          ["這","ㄓㄜˋ","＿是我的","👉","這個"],
+          ["是","ㄕˋ","這＿誰的","⭕","是的"],
+          ["誰","ㄕㄟˊ","這是＿的","❓","誰的"],
+          ["的","˙ㄉㄜ","我＿書包","🎒","我的"],
+          ["我","ㄨㄛˇ","＿愛上學","🙋","我們"],
+          ["分","ㄈㄣ","一起＿享","🍰","分享"],
+          ["好","ㄏㄠˇ","＿好玩","👍","好棒"],
+          ["了","˙ㄌㄜ","找到＿","🎉","好了"],
+          ["啊","ㄚ","真開心＿","😆","好啊"],
+          ["多","ㄉㄨㄛ","好＿玩具","✨","好多"]
+        ]
+      },
+      {
+        "title": "第3課 秋千",
+        "items": [
+          ["秋","ㄑㄧㄡ","盪＿千","🍂","秋天"],
+          ["千","ㄑㄧㄢ","秋＿架","🎪","秋千"],
+          ["和","ㄏㄜˊ","我＿你","🤝","和平"],
+          ["玩","ㄨㄢˊ","一起＿","🧸","玩耍"],
+          ["陪","ㄆㄟˊ","＿伴你","👫","陪伴"],
+          ["高","ㄍㄠ","飛得很＿","🏔️","高山"],
+          ["山","ㄕㄢ","大＿上","⛰️","大山"],
+          ["到","ㄉㄠˋ","來＿公園","📍","到達"],
+          ["大","ㄉㄚˋ","＿海藍藍","🐘","大象"],
+          ["海","ㄏㄞˇ","大＿裡","🌊","大海"],
+          ["朋","ㄆㄥˊ","好＿友","👫","朋友"],
+          ["友","ㄧㄡˇ","好朋＿","🤝","朋友"],
+          ["們","˙ㄇㄣ","我＿一起玩","🧒","我們"],
+          ["起","ㄑㄧˇ","一＿去","🏃","一起"]
+        ]
+      },
+      {
+        "title": "第4課 大個子，小個子",
+        "items": [
+          ["子","˙ㄗ","大個＿","🧒","個子"],
+          ["小","ㄒㄧㄠˇ","＿個子","🐜","小鳥"],
+          ["課","ㄎㄜˋ","上＿了","📖","上課"],
+          ["兩","ㄌㄧㄤˇ","＿個人","✌️","兩個"],
+          ["人","ㄖㄣˊ","大＿小孩","🧑","大人"],
+          ["拉","ㄌㄚ","手＿手","🤝","拉手"],
+          ["看","ㄎㄢˋ","＿一看","👀","看見"],
+          ["找","ㄓㄠˇ","＿一找","🔍","找到"],
+          ["隻","ㄓ","一＿青蛙","🐸","一隻"],
+          ["青","ㄑㄧㄥ","＿蛙跳","🐸","青蛙"],
+          ["蛙","ㄨㄚ","小青＿","🐸","青蛙"],
+          ["開","ㄎㄞ","＿心笑","🎉","開心"],
+          ["心","ㄒㄧㄣ","開＿極了","❤️","開心"]
+        ]
+      },
+      {
+        "title": "第5課 比一比",
+        "items": [
+          ["比","ㄅㄧˇ","＿一比","⚖️","比一比"],
+          ["門","ㄇㄣˊ","大＿口","🚪","大門"],
+          ["裡","ㄌㄧˇ","門＿面","🏠","裡面"],
+          ["外","ㄨㄞˋ","門＿面","🌳","外面"],
+          ["有","ㄧㄡˇ","＿什麼","📦","沒有"],
+          ["什","ㄕㄣˊ","＿麼東西","❓","什麼"],
+          ["麼","˙ㄇㄜ","什＿","❓","什麼"],
+          ["不","ㄅㄨˋ","＿一樣","🙅","不要"],
+          ["同","ㄊㄨㄥˊ","不＿的地方","🔄","相同"],
+          ["早","ㄗㄠˇ","＿上好","🌅","早上"],
+          ["晚","ㄨㄢˇ","＿安","🌙","晚上"],
+          ["王","ㄨㄤˊ","國＿","👑","國王"],
+          ["主","ㄓㄨˇ","公＿","👸","公主"],
+          ["又","ㄧㄡˋ","＿大又圓","➕","又是"]
+        ]
+      },
+      {
+        "title": "第6課 小路",
+        "items": [
+          ["路","ㄌㄨˋ","彎彎的小＿","🛣️","小路"],
+          ["長","ㄔㄤˊ","＿長的尾巴","📏","好長"],
+          ["白","ㄅㄞˊ","＿色的雲","⚪","白色"],
+          ["花","ㄏㄨㄚ","小紅＿","🌸","花朵"],
+          ["紅","ㄏㄨㄥˊ","＿色的花","🍎","紅色"],
+          ["走","ㄗㄡˇ","慢慢＿","🚶","走路"],
+          ["在","ㄗㄞˋ","＿路上","📍","在這裡"],
+          ["向","ㄒㄧㄤˋ","＿前走","⬆️","向前"],
+          ["說","ㄕㄨㄛ","＿聲早安","🗣️","說話"],
+          ["朵","ㄉㄨㄛˇ","一＿花","🌺","花朵"],
+          ["從","ㄘㄨㄥˊ","＿前從前","👣","從前"],
+          ["頭","ㄊㄡˊ","點點＿","🙂","點頭"],
+          ["那","ㄋㄚˋ","＿邊有花","👉","那裡"]
+        ]
+      }
+    ],
+    "1B": [
+      { title: "第1課 春天來了", items: [
+        ["春","ㄔㄨㄣ","＿天來了","🌸","春天"],["暖","ㄋㄨㄢˇ","溫＿的陽光","☀️","溫暖"],["醒","ㄒㄧㄥˇ","睡＿了","⏰","睡醒"],["芽","ㄧㄚˊ","發新＿","🌱","發芽"],["綠","ㄌㄩˋ","＿油油","🍀","綠色"],
+        ["蝴","ㄏㄨˊ","＿蝶飛舞","🦋","蝴蝶"],["蝶","ㄉㄧㄝˊ","蝴＿採蜜","🦋","蝴蝶"],["忙","ㄇㄤˊ","真＿碌","🐝","幫忙"],["舞","ㄨˇ","跳＿","💃","跳舞"],["美","ㄇㄟˇ","＿麗的春天","🌺","美麗"]
+      ]},
+      { title: "第2課 小種子", items: [
+        ["種","ㄓㄨㄥˇ","小＿子","🌰","種子"],["子","˙ㄗ","種＿發芽","🌱","種子"],["土","ㄊㄨˇ","泥＿裡","🟤","泥土"],["睡","ㄕㄨㄟˋ","＿覺","😴","睡覺"],["雨","ㄩˇ","下小＿","🌧️","下雨"],
+        ["喝","ㄏㄜ","＿飽水","🥤","喝水"],["長","ㄓㄤˇ","＿高了","📏","長大"],["葉","ㄧㄝˋ","長出綠＿","🍃","樹葉"],["陽","ㄧㄤˊ","太＿公公","🌞","太陽"],["光","ㄍㄨㄤ","陽＿照耀","✨","陽光"]
+      ]},
+      { title: "第3課 一起做早餐", items: [
+        ["早","ㄗㄠˇ","＿餐時間","🌅","早上"],["餐","ㄘㄢ","吃早＿","🥪","早餐"],["做","ㄗㄨㄛˋ","一起＿","👨‍🍳","做事"],["蛋","ㄉㄢˋ","煎荷包＿","🍳","雞蛋"],["奶","ㄋㄞˇ","喝牛＿","🥛","牛奶"],
+        ["麵","ㄇㄧㄢˋ","烤＿包","🍞","麵包"],["香","ㄒㄧㄤ","好＿啊","😋","好香"],["幫","ㄅㄤ","＿忙端盤子","🤝","幫忙"],["桌","ㄓㄨㄛ","餐＿上","🪑","桌子"],["飽","ㄅㄠˇ","吃得真＿","😊","吃飽"]
+      ]},
+      { title: "第4課 小畫家", items: [
+        ["畫","ㄏㄨㄚˋ","小＿家","🎨","畫圖"],["彩","ㄘㄞˇ","水＿筆","🖍️","彩色"],["紙","ㄓˇ","白＿上","📄","白紙"],["海","ㄏㄞˇ","大＿藍藍","🌊","大海"],["船","ㄔㄨㄢˊ","小帆＿","⛵","小船"],
+        ["星","ㄒㄧㄥ","閃亮＿星","⭐","星星"],["月","ㄩㄝˋ","＿亮彎彎","🌙","月亮"],["夜","ㄧㄝˋ","黑＿裡","🌃","夜晚"],["亮","ㄌㄧㄤˋ","好明＿","💡","明亮"],["真","ㄓㄣ","＿漂亮","🌟","真棒"]
+      ]},
+      { title: "第5課 借東西", items: [
+        ["借","ㄐㄧㄝˋ","＿橡皮擦","🤝","借用"],["東","ㄉㄨㄥ","＿西","🧭","東西"],["西","ㄒㄧ","東＿","📦","東西"],["忘","ㄨㄤˋ","＿記帶","💭","忘記"],["記","ㄐㄧˋ","忘＿了","📝","記得"],
+        ["請","ㄑㄧㄥˇ","＿問可以嗎","🙏","請問"],["謝","ㄒㄧㄝˋ","＿謝你","💐","謝謝"],["還","ㄏㄨㄢˊ","用完要歸＿","🔄","歸還"],["愛","ㄞˋ","＿惜物品","💖","愛惜"],["友","ㄧㄡˇ","好朋＿","👫","朋友"]
+      ]},
+      { title: "第6課 運動會", items: [
+        ["運","ㄩㄣˋ","＿動會","🏅","運動"],["動","ㄉㄨㄥˋ","運＿場","⚽","運動"],["跑","ㄆㄠˇ","賽＿比賽","🏃","跑步"],["步","ㄅㄨˋ","跑＿","👟","腳步"],["跳","ㄊㄧㄠˋ","＿高比賽","🦘","跳高"],
+        ["加","ㄐㄧㄚ","＿油吶喊","📣","加油"],["油","ㄧㄡˊ","加＿聲","💪","加油"],["第","ㄉㄧˋ","＿一名","1️⃣","第一"],["名","ㄇㄧㄥˊ","第一＿","🏆","名字"],["棒","ㄅㄤˋ","你真＿","👍","好棒"]
+      ]},
+      { title: "第7課 夏天的夜晚", items: [
+        ["夏","ㄒㄧㄚˋ","＿天到了","🍉","夏天"],["晚","ㄨㄢˇ","夜＿乘涼","🌆","晚上"],["風","ㄈㄥ","涼＿吹來","🌬️","涼風"],["蛙","ㄨㄚ","青＿呱呱叫","🐸","青蛙"],["蟲","ㄔㄨㄥˊ","小昆＿","🐛","昆蟲"],
+        ["閃","ㄕㄢˇ","螢火蟲＿亮","✨","閃亮"],["燈","ㄉㄥ","提著小＿籠","🏮","燈籠"],["聽","ㄊㄧㄥ","＿見聲音","👂","聽見"],["熱","ㄖㄜˋ","好炎＿","🥵","炎熱"],["鬧","ㄋㄠˋ","真熱＿","🎪","熱鬧"]
+      ]},
+      { title: "第8課 彩虹橋", items: [
+        ["橋","ㄑㄧㄠˊ","彩虹＿","🌉","大橋"],["停","ㄊㄧㄥˊ","雨＿了","🛑","停止"],["出","ㄔㄨ","太陽＿來了","☀️","出來"],["彎","ㄨㄢ","＿彎的橋","🌙","彎彎"],["掛","ㄍㄨㄚˋ","＿在天邊","🖼️","掛著"],
+        ["數","ㄕㄨˇ","＿一數顏色","🔢","數數"],["顏","ㄧㄢˊ","＿色真多","🎨","顏色"],["色","ㄙㄜˋ","七種顏＿","🌈","顏色"],["像","ㄒㄧㄤˋ","好＿一座橋","👀","好像"],["奇","ㄑㄧˊ","真神＿","🪄","神奇"]
+      ]}
+    ]
+  },
+
+  nanyi: {
+    name: "南一版",
+    "1A": [
+      {
+        "title": "第0課 數字與魔法文字",
+        "items": [
+          ["一","ㄧ","＿、二、三","1️⃣","一個"],
+          ["二","ㄦˋ","一、＿、三","2️⃣","兩隻"],
+          ["三","ㄙㄢ","一、二、＿","3️⃣","三天"],
+          ["四","ㄙˋ","＿個朋友","4️⃣","四個"],
+          ["五","ㄨˇ","＿顏六色","5️⃣","五個"],
+          ["六","ㄌㄧㄡˋ","＿朵小花","6️⃣","六朵"],
+          ["七","ㄑㄧ","＿彩顏色","7️⃣","七彩"],
+          ["八","ㄅㄚ","＿隻小鳥","8️⃣","八隻"],
+          ["九","ㄐㄧㄡˇ","＿顆星星","9️⃣","九顆"],
+          ["十","ㄕˊ","＿個手指","🔟","十個"],
+          ["日","ㄖˋ","＿出太陽","☀️","太陽"],
+          ["月","ㄩㄝˋ","彎彎＿亮","🌙","月亮"],
+          ["山","ㄕㄢ","青青高＿","⛰️","高山"],
+          ["木","ㄇㄨˋ","樹＿高大","🌳","樹木"],
+          ["水","ㄕㄨㄟˇ","清涼的＿","💧","喝水"],
+          ["人","ㄖㄣˊ","大＿小孩","🧑","大人"],
+          ["手","ㄕㄡˇ","拍拍小＿","✋","小手"],
+          ["門","ㄇㄣˊ","打開大＿","🚪","大門"]
+        ]
+      },
+      {
+        "title": "第1課 小船",
+        "items": [
+          ["小","ㄒㄧㄠˇ","＿船搖呀搖","⛵","小船"],
+          ["上","ㄕㄤˋ","向＿看","⬆️","上面"],
+          ["走","ㄗㄡˇ","向前＿","🚶","走路"],
+          ["左","ㄗㄨㄛˇ","＿邊右邊","⬅️","左手"],
+          ["右","ㄧㄡˋ","左邊＿邊","➡️","右手"],
+          ["向","ㄒㄧㄤˋ","＿前航行","🧭","向前"],
+          ["魚","ㄩˊ","小金＿","🐟","小魚"],
+          ["也","ㄧㄝˇ","我＿想去","➕","也是"],
+          ["來","ㄌㄞˊ","一起＿玩","🏃","過來"],
+          ["加","ㄐㄧㄚ","＿油向前","💪","加油"],
+          ["船","ㄔㄨㄢˊ","小帆＿","⛵","小船"],
+          ["前","ㄑㄧㄢˊ","向＿走","⬆️","前面"],
+          ["油","ㄧㄡˊ","加＿吶喊","📣","加油"]
+        ]
+      },
+      {
+        "title": "第2課 印手印",
+        "items": [
+          ["開","ㄎㄞ","＿心笑","🎉","開心"],
+          ["出","ㄔㄨ","太陽＿來了","☀️","出來"],
+          ["招","ㄓㄠ","＿招手","👋","招手"],
+          ["車","ㄔㄜ","小汽＿","🚗","車子"],
+          ["子","˙ㄗ","車＿開動","🧒","車子"],
+          ["地","ㄉㄧˋ","草＿上","🌿","草地"],
+          ["花","ㄏㄨㄚ","一朵紅＿","🌸","花朵"],
+          ["朵","ㄉㄨㄛˇ","花＿開了","🌺","花朵"],
+          ["在","ㄗㄞˋ","＿紙上","📍","在這裡"],
+          ["笑","ㄒㄧㄠˋ","哈哈＿","😄","微笑"],
+          ["印","ㄧㄣˋ","手＿畫","🖐️","手印"],
+          ["張","ㄓㄤ","一＿白紙","📄","一張"],
+          ["臉","ㄌㄧㄢˇ","笑＿迎人","😊","笑臉"]
+        ]
+      },
+      {
+        "title": "第3課 吹泡泡",
+        "items": [
+          ["泡","ㄆㄠˋ","吹＿泡","🫧","泡泡"],
+          ["玩","ㄨㄢˊ","一起＿","🧸","玩耍"],
+          ["大","ㄉㄚˋ","＿泡泡","🎈","好大"],
+          ["起","ㄑㄧˇ","飛＿來了","🚀","起來"],
+          ["好","ㄏㄠˇ","＿漂亮","👍","好棒"],
+          ["多","ㄉㄨㄛ","好＿泡泡","✨","好多"],
+          ["我","ㄨㄛˇ","＿愛吹泡泡","🙋","我們"],
+          ["的","˙ㄉㄜ","我＿泡泡","🫧","我的"],
+          ["你","ㄋㄧˇ","送給＿","😊","你好"],
+          ["抱","ㄅㄠˋ","＿一抱","🤗","擁抱"],
+          ["吹","ㄔㄨㄟ","＿泡泡","🌬️","吹泡泡"],
+          ["家","ㄐㄧㄚ","大＿一起玩","🏡","大家"],
+          ["像","ㄒㄧㄤˋ","好＿氣球","👀","好像"]
+        ]
+      },
+      {
+        "title": "第4課 你好",
+        "items": [
+          ["爸","ㄅㄚˋ","＿爸早安","👨","爸爸"],
+          ["到","ㄉㄠˋ","來＿學校","📍","到達"],
+          ["青","ㄑㄧㄥ","＿青草地","🌱","青草"],
+          ["叫","ㄐㄧㄠˋ","大聲＿","🗣️","大叫"],
+          ["下","ㄒㄧㄚˋ","樹＿乘涼","⬇️","下面"],
+          ["那","ㄋㄚˋ","＿裡有人","👉","那裡"],
+          ["和","ㄏㄜˊ","你＿我","🤝","和平"],
+          ["要","ㄧㄠˋ","＿有禮貌","✨","需要"],
+          ["他","ㄊㄚ","＿是好朋友","👦","他們"],
+          ["朋","ㄆㄥˊ","好＿友","👫","朋友"],
+          ["友","ㄧㄡˇ","好朋＿","🤝","朋友"],
+          ["跟","ㄍㄣ","＿著走","👣","跟著"],
+          ["頭","ㄊㄡˊ","點點＿","🙂","點頭"],
+          ["想","ㄒㄧㄤˇ","＿一想","💭","想念"],
+          ["做","ㄗㄨㄛˋ","＿好朋友","🎨","做事"]
+        ]
+      },
+      {
+        "title": "第5課 外星人",
+        "items": [
+          ["外","ㄨㄞˋ","＿星人","👽","外面"],
+          ["住","ㄓㄨˋ","＿在地球","🏠","居住"],
+          ["個","˙ㄍㄜ","一＿人","1️⃣","一個"],
+          ["們","˙ㄇㄣ","他＿來了","🧒","我們"],
+          ["這","ㄓㄜˋ","＿裡真美","👉","這個"],
+          ["裡","ㄌㄧˇ","在這裡","🏠","裡面"],
+          ["有","ㄧㄡˇ","＿什麼","📦","沒有"],
+          ["沒","ㄇㄟˊ","＿有問題","🙅","沒有"],
+          ["是","ㄕˋ","這＿地球","⭕","是的"],
+          ["什","ㄕㄣˊ","＿麼地方","❓","什麼"],
+          ["麼","˙ㄇㄜ","什＿","❓","什麼"],
+          ["星","ㄒㄧㄥ","外＿人","⭐","星星"],
+          ["哪","ㄋㄚˇ","在＿裡","❓","哪裡"],
+          ["球","ㄑㄧㄡˊ","地＿村","🌍","地球"],
+          ["河","ㄏㄜˊ","小＿流過","🏞️","小河"],
+          ["流","ㄌㄧㄡˊ","＿水聲","💦","流水"]
+        ]
+      },
+      {
+        "title": "第6課 小金魚",
+        "items": [
+          ["金","ㄐㄧㄣ","小＿魚","🐠","金魚"],
+          ["說","ㄕㄨㄛ","＿悄悄話","🗣️","說話"],
+          ["句","ㄐㄩˋ","一＿話","💬","句子"],
+          ["話","ㄏㄨㄚˋ","說＿","🗨️","說話"],
+          ["兩","ㄌㄧㄤˇ","＿隻金魚","✌️","兩隻"],
+          ["都","ㄉㄡ","＿很可愛","🌟","都是"],
+          ["悄","ㄑㄧㄠ","＿悄悄","🤫","悄悄話"],
+          ["尾","ㄨㄟˇ","搖搖＿巴","🐟","尾巴"],
+          ["巴","ㄅㄚ","尾＿搖呀搖","🐕","尾巴"],
+          ["滿","ㄇㄢˇ","充＿快樂","💖","滿滿"],
+          ["紅","ㄏㄨㄥˊ","＿紅的魚","🍎","紅色"],
+          ["吐","ㄊㄨˇ","＿泡泡","🫧","吐泡泡"],
+          ["缸","ㄍㄤ","金魚＿","🏺","魚缸"],
+          ["搖","ㄧㄠˊ","＿搖擺擺","🎵","搖擺"]
+        ]
+      },
+      {
+        "title": "第7課 紅紅的春",
+        "items": [
+          ["春","ㄔㄨㄣ","＿聯紅紅","🏮","春天"],
+          ["貼","ㄊㄧㄝ","＿春聯","🧧","貼紙"],
+          ["呢","˙ㄋㄜ","真熱鬧＿","🎊","好呢"],
+          ["了","˙ㄌㄜ","過年＿","🎉","好了"],
+          ["請","ㄑㄧㄥˇ","＿進來","🙏","請問"],
+          ["天","ㄊㄧㄢ","今＿過年","🌤️","今天"],
+          ["家","ㄐㄧㄚ","全＿團圓","🏡","家人"],
+          ["把","ㄅㄚˇ","＿門打開","✋","把手"],
+          ["不","ㄅㄨˋ","＿客氣","🙅","不要"],
+          ["房","ㄈㄤˊ","＿子裡","🏠","房子"],
+          ["福","ㄈㄨˊ","＿氣滿滿","🧧","幸福"],
+          ["為","ㄨㄟˋ","＿大家祝福","🎁","因為"],
+          ["幸","ㄒㄧㄥˋ","＿福快樂","🍀","幸福"]
+        ]
+      }
+    ],
+    "1B": [
+      { title: "第1課 春風吹", items: [
+        ["春","ㄔㄨㄣ","＿風吹","🌸","春天"],["吹","ㄔㄨㄟ","春風＿","🌬️","吹風"],["綠","ㄌㄩˋ","吹＿了草地","🌿","綠色"],["紅","ㄏㄨㄥˊ","吹＿了花朵","🌹","紅色"],["醒","ㄒㄧㄥˇ","叫＿小動物","⏰","睡醒"],
+        ["燕","ㄧㄢˋ","小＿子飛回來","🕊️","燕子"],["飛","ㄈㄟ","＿翔在天空","🦅","飛翔"],["忙","ㄇㄤˊ","＿著築巢","🐝","忙碌"],["暖","ㄋㄨㄢˇ","溫＿的春天","☀️","溫暖"],["到","ㄉㄠˋ","春天＿了","📍","來到"]
+      ]},
+      { title: "第2課 小水滴的旅行", items: [
+        ["水","ㄕㄨㄟˇ","小＿滴","💧","水滴"],["旅","ㄌㄩˇ","去＿行","🧳","旅行"],["行","ㄒㄧㄥˊ","旅＿真有趣","🚂","旅行"],["海","ㄏㄞˇ","大＿裡","🌊","大海"],["雲","ㄩㄣˊ","變成白＿","☁️","白雲"],
+        ["飄","ㄆㄧㄠ","＿呀飄","🎈","飄浮"],["冷","ㄌㄥˇ","天氣變＿","❄️","好冷"],["落","ㄌㄨㄛˋ","＿回地面","🍂","落下"],["河","ㄏㄜˊ","流進小＿","🏞️","小河"],["流","ㄌㄧㄡˊ","＿向大海","💦","流水"]
+      ]},
+      { title: "第3課 分享的快樂", items: [
+        ["分","ㄈㄣ","＿享快樂","🍰","分享"],["享","ㄒㄧㄤˇ","分＿美食","😋","分享"],["餅","ㄅㄧㄥˇ","香脆＿乾","🍪","餅乾"],["乾","ㄍㄢ","餅＿盒","🥨","餅乾"],["甜","ㄊㄧㄢˊ","＿甜的糖果","🍬","香甜"],
+        ["給","ㄍㄟˇ","送＿好朋友","🎁","送給"],["大","ㄉㄚˋ","＿家一起吃","👨‍👩‍👧‍👦","大家"],["方","ㄈㄤ","大＿分享","🟦","大方"],["加","ㄐㄧㄚ","快樂＿倍","➕","加油"],["倍","ㄅㄟˋ","加＿開心","✨","加倍"]
+      ]},
+      { title: "第4課 森林音樂會", items: [
+        ["森","ㄙㄣ","＿林裡","🌲","森林"],["林","ㄌㄧㄣˊ","森＿音樂會","🌳","森林"],["音","ㄧㄣ","＿樂響起","🎵","音樂"],["會","ㄏㄨㄟˋ","音樂＿","🎪","開會"],["兔","ㄊㄨˋ","小白＿打鼓","🐰","兔子"],
+        ["熊","ㄒㄧㄡㄥˊ","大黑＿彈琴","🐻","黑熊"],["猴","ㄏㄡˊ","小＿子跳舞","🐵","猴子"],["拍","ㄆㄞ","＿手叫好","👏","拍手"],["熱","ㄖㄜˋ","＿鬧非凡","🔥","熱鬧"],["鬧","ㄋㄠˋ","熱＿極了","🎉","熱鬧"]
+      ]},
+      { title: "第5課 勇敢的小魚", items: [
+        ["勇","ㄩㄥˇ","＿敢向前","🦁","勇敢"],["敢","ㄍㄢˇ","勇＿冒險","💪","勇敢"],["游","ㄧㄡˊ","努力＿泳","🐟","游泳"],["浪","ㄌㄤˋ","不怕大＿","🌊","海浪"],["怕","ㄆㄚˋ","一點都不＿","🛡️","害怕"],
+        ["前","ㄑㄧㄢˊ","向＿進","⬆️","前進"],["遠","ㄩㄢˇ","游向＿方","🔭","遠方"],["看","ㄎㄢˋ","＿見新世界","👀","看見"],["強","ㄑㄧㄤˊ","堅＿勇敢","🏋️","堅強"],["棒","ㄅㄤˋ","最＿的小魚","🏆","最棒"]
+      ]},
+      { title: "第6課 端午節", items: [
+        ["端","ㄉㄨㄢ","＿午節","🐲","端午"],["午","ㄨˇ","端＿節到了","☀️","中午"],["節","ㄐㄧㄝˊ","快樂過＿","🏮","節日"],["粽","ㄗㄨㄥˋ","吃肉＿","🍙","粽子"],["香","ㄒㄧㄤ","＿噴噴","😋","好香"],
+        ["龍","ㄌㄨㄥˊ","划＿舟","🐉","龍舟"],["舟","ㄓㄡ","龍＿比賽","🚣","龍舟"],["鼓","ㄍㄨˇ","咚咚打＿聲","🥁","打鼓"],["贏","ㄧㄥˊ","＿得勝利","🥇","贏得"],["歡","ㄏㄨㄢ","＿呼聲不斷","🎊","歡呼"]
+      ]},
+      { title: "第7課 夏夜捉迷藏", items: [
+        ["夏","ㄒㄧㄚˋ","＿夜涼風","🍉","夏天"],["夜","ㄧㄝˋ","夏＿星空","🌃","夜晚"],["捉","ㄓㄨㄛ","＿迷藏","🙈","捉迷藏"],["迷","ㄇㄧˊ","捉＿藏","🌀","捉迷藏"],["藏","ㄘㄤˊ","躲＿起來","🫣","躲藏"],
+        ["躲","ㄉㄨㄛˇ","＿在樹後面","🌳","躲起來"],["找","ㄓㄠˇ","＿到你了","🔍","找到"],["燈","ㄉㄥ","小＿籠亮起","🏮","燈籠"],["螢","ㄧㄥˊ","＿火蟲飛舞","🪲","螢火蟲"],["光","ㄍㄨㄤ","發＿發亮","💡","亮光"]
+      ]},
+      { title: "第8課 放暑假", items: [
+        ["放","ㄈㄤˋ","＿暑假囉","🎒","放假"],["暑","ㄕㄨˇ","＿假快樂","☀️","暑假"],["假","ㄐㄧㄚˋ","放暑＿","🏖️","放假"],["計","ㄐㄧˋ","＿畫表","📋","計畫"],["畫","ㄏㄨㄚˋ","計＿去旅行","🗺️","計畫"],
+        ["讀","ㄉㄨˊ","多＿故事書","📚","讀書"],["海","ㄏㄞˇ","去＿邊玩沙","🌊","海邊"],["沙","ㄕㄚ","堆＿堡","🏖️","沙堡"],["晒","ㄕㄞˋ","＿太陽","🌞","晒太陽"],["健","ㄐㄧㄢˋ","＿康又快樂","💪","健康"]
+      ]}
+    ]
+  },
+
+  hanlin: {
+    name: "翰林版",
+    "1A": [
+      {
+        "title": "第0課 數字一到十",
+        "items": [
+          ["一","ㄧ","＿、二、三","1️⃣","一個"],
+          ["二","ㄦˋ","一、＿、三","2️⃣","兩隻"],
+          ["三","ㄙㄢ","一、二、＿","3️⃣","三天"],
+          ["四","ㄙˋ","＿個朋友","4️⃣","四個"],
+          ["五","ㄨˇ","＿顏六色","5️⃣","五個"],
+          ["六","ㄌㄧㄡˋ","＿朵小花","6️⃣","六朵"],
+          ["七","ㄑㄧ","＿彩顏色","7️⃣","七彩"],
+          ["八","ㄅㄚ","＿隻小鳥","8️⃣","八隻"],
+          ["九","ㄐㄧㄡˇ","＿顆星星","9️⃣","九顆"],
+          ["十","ㄕˊ","＿個手指","🔟","十個"]
+        ]
+      },
+      {
+        "title": "第1課 一起走",
+        "items": [
+          ["起","ㄑㄧˇ","一＿走","🏃","一起"],
+          ["走","ㄗㄡˇ","向前＿","🚶","走路"],
+          ["你","ㄋㄧˇ","＿和我","😊","你好"],
+          ["在","ㄗㄞˋ","＿這裡","📍","在這裡"],
+          ["左","ㄗㄨㄛˇ","＿邊右邊","⬅️","左手"],
+          ["我","ㄨㄛˇ","＿們一起走","🙋","我們"],
+          ["右","ㄧㄡˋ","左邊＿邊","➡️","右手"],
+          ["和","ㄏㄜˊ","你＿我","🤝","和平"],
+          ["向","ㄒㄧㄤˋ","＿前看","⬆️","向前"],
+          ["前","ㄑㄧㄢˊ","向＿走","➡️","前面"]
+        ]
+      },
+      {
+        "title": "第2課 大風吹",
+        "items": [
+          ["大","ㄉㄚˋ","＿風吹","🌬️","大風"],
+          ["風","ㄈㄥ","大＿吹過來","🍃","微風"],
+          ["吹","ㄔㄨㄟ","大風＿","💨","吹風"],
+          ["們","˙ㄇㄣ","我＿一起玩","🧒","我們"],
+          ["來","ㄌㄞˊ","快過＿","🏃","過來"],
+          ["玩","ㄨㄢˊ","一起＿遊戲","🧸","玩耍"],
+          ["不","ㄅㄨˋ","＿停的跑","🙅","不要"],
+          ["停","ㄊㄧㄥˊ","不＿下來","🛑","停止"],
+          ["的","˙ㄉㄜ","快樂＿跑","😊","我的"],
+          ["跑","ㄆㄠˇ","快快＿","🏃‍♂️","跑步"]
+        ]
+      },
+      {
+        "title": "第3課 火車過山洞",
+        "items": [
+          ["火","ㄏㄨㄛˇ","＿車開動","🚂","火車"],
+          ["車","ㄔㄜ","火＿來了","🚃","車子"],
+          ["山","ㄕㄢ","過＿洞","⛰️","大山"],
+          ["洞","ㄉㄨㄥˋ","山＿裡","🕳️","山洞"],
+          ["個","˙ㄍㄜ","一＿山洞","1️⃣","一個"],
+          ["又","ㄧㄡˋ","＿高又大","➕","又是"],
+          ["出","ㄔㄨ","＿山洞了","☀️","出來"],
+          ["小","ㄒㄧㄠˇ","＿火車","🐜","小鳥"],
+          ["堆","ㄉㄨㄟ","一＿小朋友","👫","一堆"],
+          ["開","ㄎㄞ","＿心極了","🎉","開心"],
+          ["心","ㄒㄧㄣ","開＿笑","❤️","開心"],
+          ["過","ㄍㄨㄛˋ","＿山洞","🚇","經過"],
+          ["做","ㄗㄨㄛˋ","＿火車遊戲","🎨","做事"]
+        ]
+      },
+      {
+        "title": "第4課 請問",
+        "items": [
+          ["請","ㄑㄧㄥˇ","＿問你","🙏","請問"],
+          ["問","ㄨㄣˋ","請＿","❓","請問"],
+          ["草","ㄘㄠˇ","小＿綠油油","🌱","小草"],
+          ["天","ㄊㄧㄢ","藍藍的＿","🌤️","天空"],
+          ["有","ㄧㄡˇ","＿多少","📦","沒有"],
+          ["多","ㄉㄨㄛ","有＿高","✨","好多"],
+          ["高","ㄍㄠ","飛得很＿","🏔️","高山"],
+          ["星","ㄒㄧㄥ","小＿星","⭐","星星"],
+          ["少","ㄕㄠˇ","有多＿","➖","很少"],
+          ["太","ㄊㄞˋ","＿陽公公","☀️","太陽"],
+          ["了","˙ㄌㄜ","知道＿","💡","好了"],
+          ["水","ㄕㄨㄟˇ","大海裡的＿","💧","喝水"],
+          ["去","ㄑㄩˋ","哪裡＿","🚀","回去"],
+          ["陽","ㄧㄤˊ","太＿出來了","🌞","太陽"],
+          ["珠","ㄓㄨ","露＿亮晶晶","💧","露珠"],
+          ["哪","ㄋㄚˇ","去＿裡了","❓","哪裡"]
+        ]
+      },
+      {
+        "title": "第5課 七彩的滑梯",
+        "items": [
+          ["彩","ㄘㄞˇ","七＿顏色","🌈","七彩"],
+          ["上","ㄕㄤˋ","爬＿去","⬆️","上面"],
+          ["好","ㄏㄠˇ","＿好玩","👍","好棒"],
+          ["想","ㄒㄧㄤˇ","＿一想","💭","想念"],
+          ["爬","ㄆㄚˊ","＿上滑梯","🧗","爬山"],
+          ["看","ㄎㄢˋ","＿一看","👀","看見"],
+          ["沒","ㄇㄟˊ","＿有棉花糖","🙅","沒有"],
+          ["棉","ㄇㄧㄢˊ","＿花糖","☁️","棉花"],
+          ["花","ㄏㄨㄚ","棉＿糖","🌸","花朵"],
+          ["下","ㄒㄧㄚˋ","溜＿來","⬇️","下面"],
+          ["泡","ㄆㄠˋ","＿水池","🫧","泡泡"],
+          ["池","ㄔˊ","水＿裡","🏊","水池"],
+          ["滑","ㄏㄨㄚˊ","＿梯真好玩","🛝","滑梯"],
+          ["梯","ㄊㄧ","溜滑＿","🪜","樓梯"],
+          ["糖","ㄊㄤˊ","棉花＿","🍭","糖果"]
+        ]
+      },
+      {
+        "title": "第6課 秋千",
+        "items": [
+          ["秋","ㄑㄧㄡ","盪＿千","🍂","秋天"],
+          ["千","ㄑㄧㄢ","秋＿飛高高","🎪","秋千"],
+          ["子","˙ㄗ","小蟲＿","🐛","蟲子"],
+          ["空","ㄎㄨㄥ","天＿裡","☁️","天空"],
+          ["說","ㄕㄨㄛ","＿聲早安","🗣️","說話"],
+          ["早","ㄗㄠˇ","＿安你好","🌅","早安"],
+          ["田","ㄊㄧㄢˊ","稻＿裡","🌾","田地"],
+          ["是","ㄕˋ","這＿誰","⭕","是的"],
+          ["誰","ㄕㄟˊ","＿在陪他","❓","誰的"],
+          ["陪","ㄆㄟˊ","＿伴你","👫","陪伴"],
+          ["他","ㄊㄚ","＿在盪秋千","👦","他們"],
+          ["飛","ㄈㄟ","＿得高高","🕊️","飛翔"],
+          ["得","˙ㄉㄜ","飛＿很高","✨","記得"]
+        ]
+      }
+    ],
+    "1B": [
+      { title: "第1課 春天來了", items: [
+        ["春","ㄔㄨㄣ","＿天到","🌸","春天"],["風","ㄈㄥ","微＿吹","🌬️","微風"],["吹","ㄔㄨㄟ","＿綠草地","💨","吹風"],["綠","ㄌㄩˋ","＿油油","🌿","綠色"],["花","ㄏㄨㄚ","紅＿開","🌺","花朵"],
+        ["開","ㄎㄞ","＿放美麗","🎉","開心"],["鳥","ㄋㄧㄠˇ","小＿唱歌","🐦","小鳥"],["唱","ㄔㄤˋ","＿首歌","🎤","唱歌"],["歌","ㄍㄜ","快樂唱＿","🎵","唱歌"],["笑","ㄒㄧㄠˋ","開懷大＿","😄","微笑"]
+      ]},
+      { title: "第2課 小種子", items: [
+        ["種","ㄓㄨㄥˇ","小＿子","🌰","種子"],["土","ㄊㄨˇ","泥＿裡","🟤","泥土"],["睡","ㄕㄨㄟˋ","＿覺","😴","睡覺"],["雨","ㄩˇ","下小＿","🌧️","下雨"],["喝","ㄏㄜ","＿飽水","🥤","喝水"],
+        ["長","ㄓㄤˇ","＿高了","📏","長大"],["葉","ㄧㄝˋ","長出綠＿","🍃","樹葉"],["陽","ㄧㄤˊ","太＿公公","🌞","太陽"],["光","ㄍㄨㄤ","陽＿照耀","✨","陽光"],["芽","ㄧㄚˊ","發新＿","🌱","發芽"]
+      ]},
+      { title: "第3課 一起做早餐", items: [
+        ["早","ㄗㄠˇ","＿餐時間","🌅","早上"],["餐","ㄘㄢ","吃早＿","🥪","早餐"],["蛋","ㄉㄢˋ","煎荷包＿","🍳","雞蛋"],["奶","ㄋㄞˇ","喝牛＿","🥛","牛奶"],["麵","ㄇㄧㄢˋ","烤＿包","🍞","麵包"],
+        ["香","ㄒㄧㄤ","好＿啊","😋","好香"],["幫","ㄅㄤ","＿忙端盤子","🤝","幫忙"],["桌","ㄓㄨㄛ","餐＿上","🪑","桌子"],["飽","ㄅㄠˇ","吃得真＿","😊","吃飽"],["甜","ㄊㄧㄢˊ","＿甜的果醬","🍓","香甜"]
+      ]},
+      { title: "第4課 小畫家", items: [
+        ["畫","ㄏㄨㄚˋ","小＿家","🎨","畫圖"],["紙","ㄓˇ","白＿上","📄","白紙"],["海","ㄏㄞˇ","大＿藍藍","🌊","大海"],["船","ㄔㄨㄢˊ","小帆＿","⛵","小船"],["月","ㄩㄝˋ","＿亮彎彎","🌙","月亮"],
+        ["夜","ㄧㄝˋ","黑＿裡","🌃","夜晚"],["亮","ㄌㄧㄤˋ","好明＿","💡","明亮"],["真","ㄓㄣ","＿漂亮","🌟","真棒"],["藍","ㄌㄢˊ","＿藍的天","🔵","藍色"],["白","ㄅㄞˊ","＿雲飄飄","☁️","白色"]
+      ]},
+      { title: "第5課 借東西", items: [
+        ["借","ㄐㄧㄝˋ","＿橡皮擦","🤝","借用"],["東","ㄉㄨㄥ","＿西","🧭","東西"],["西","ㄒㄧ","東＿","📦","東西"],["忘","ㄨㄤˋ","＿記帶","💭","忘記"],["記","ㄐㄧˋ","忘＿了","📝","記得"],
+        ["謝","ㄒㄧㄝˋ","＿謝你","💐","謝謝"],["還","ㄏㄨㄢˊ","用完要歸＿","🔄","歸還"],["愛","ㄞˋ","＿惜物品","💖","愛惜"],["友","ㄧㄡˇ","好朋＿","👫","朋友"],["朋","ㄆㄥˊ","好＿友","🤝","朋友"]
+      ]},
+      { title: "第6課 運動會", items: [
+        ["運","ㄩㄣˋ","＿動會","🏅","運動"],["動","ㄉㄨㄥˋ","運＿場","⚽","運動"],["步","ㄅㄨˋ","跑＿","👟","腳步"],["跳","ㄊㄧㄠˋ","＿高比賽","🦘","跳高"],["加","ㄐㄧㄚ","＿油吶喊","📣","加油"],
+        ["油","ㄧㄡˊ","加＿聲","💪","加油"],["第","ㄉㄧˋ","＿一名","1️⃣","第一"],["名","ㄇㄧㄥˊ","第一＿","🏆","名字"],["棒","ㄅㄤˋ","你真＿","👍","好棒"],["贏","ㄧㄥˊ","＿得獎牌","🥇","贏得"]
+      ]},
+      { title: "第7課 夏天的夜晚", items: [
+        ["夏","ㄒㄧㄚˋ","＿天到了","🍉","夏天"],["晚","ㄨㄢˇ","夜＿乘涼","🌆","晚上"],["蛙","ㄨㄚ","青＿呱呱叫","🐸","青蛙"],["蟲","ㄔㄨㄥˊ","小昆＿","🐛","昆蟲"],["閃","ㄕㄢˇ","螢火蟲＿亮","✨","閃亮"],
+        ["燈","ㄉㄥ","提著小＿籠","🏮","燈籠"],["聽","ㄊㄧㄥ","＿見聲音","👂","聽見"],["熱","ㄖㄜˋ","好炎＿","🥵","炎熱"],["鬧","ㄋㄠˋ","真熱＿","🎪","熱鬧"],["涼","ㄌㄧㄤˊ","＿風吹來","🍃","涼快"]
+      ]},
+      { title: "第8課 彩虹橋", items: [
+        ["橋","ㄑㄧㄠˊ","彩虹＿","🌉","大橋"],["彎","ㄨㄢ","＿彎的橋","🌙","彎彎"],["掛","ㄍㄨㄚˋ","＿在天邊","🖼️","掛著"],["數","ㄕㄨˇ","＿一數顏色","🔢","數數"],["顏","ㄧㄢˊ","＿色真多","🎨","顏色"],
+        ["色","ㄙㄜˋ","七種顏＿","🌈","顏色"],["像","ㄒㄧㄤˋ","好＿一座橋","👀","好像"],["奇","ㄑㄧˊ","真神＿","🪄","神奇"],["紅","ㄏㄨㄥˊ","＿橙黃綠","🍎","紅色"],["美","ㄇㄟˇ","＿麗彩虹","🌈","美麗"]
+      ]}
+    ]
+  }
+};
+
+// ========== 2. 學習扶助 12 大分類題庫與注音字典 ==========
+const REM_DICT_STR = "老ㄌㄠˇ師ㄕ今ㄐㄧㄣ天ㄊㄧㄢ穿ㄔㄨㄢ得˙ㄉㄜ很ㄏㄣˇ漂ㄆㄧㄠˋ亮ㄌㄧㄤˋ美ㄇㄟˇ麗ㄌㄧˋ光ㄍㄨㄤ好ㄏㄠˇ公ㄍㄨㄥ園ㄩㄢˊ裡ㄌㄧˇ花ㄏㄨㄚ開ㄎㄞ的˙ㄉㄜ吵ㄔㄠˇ臭ㄔㄡˋ我ㄨㄛˇ想ㄒㄧㄤˇ念ㄋㄧㄢˋ奶ㄋㄞˇ思ㄙ希ㄒㄧ望ㄨㄤˋ要ㄧㄠˋ小ㄒㄧㄠˇ明ㄇㄧㄥˊ出ㄔㄨ遠ㄩㄢˇ門ㄇㄣˊ爸ㄅㄚˋ討ㄊㄠˇ厭ㄧㄢˋ忘ㄨㄤˋ記ㄐㄧˋ院ㄩㄢˋ子˙ㄗ飛ㄈㄟ來ㄌㄞˊ多ㄉㄨㄛ蝴ㄏㄨˊ蝶ㄉㄧㄝˊ不ㄅㄨˋ太ㄊㄞˋ上ㄕㄤˋ許ㄒㄩˇ星ㄒㄧㄥ少ㄕㄠˇ沒ㄇㄟˊ有ㄧㄡˇ大ㄉㄚˋ家ㄐㄧㄚ都ㄉㄡ心ㄒㄧㄣ唱ㄔㄤˋ歌ㄍㄜ高ㄍㄠ興ㄒㄧㄥˋ生ㄕㄥ氣ㄑㄧˋ鬧ㄋㄠˋ考ㄎㄠˇ一ㄧ百ㄅㄞˇ分ㄈㄣ害ㄏㄞˋ怕ㄆㄚˋ難ㄋㄢˊ過ㄍㄨㄛˋ張ㄓㄤ睜ㄓㄥ始ㄕˇ閉ㄅㄧˋ眼ㄧㄢˇ睛ㄐㄧㄥ請ㄑㄧㄥˇ你ㄋㄧˇ打ㄉㄚˇ揉ㄖㄡˊ起ㄑㄧˇ慶ㄑㄧㄥˋ會ㄏㄨㄟˋ那ㄋㄚˋ玩ㄨㄢˊ快ㄎㄨㄞˋ樂ㄌㄜˋ喜ㄒㄧˇ歡ㄏㄨㄢ看ㄎㄢˋ到ㄉㄠˋ朋ㄆㄥˊ友ㄧㄡˇ傷ㄕㄤ和ㄏㄜˊ同ㄊㄨㄥˊ學ㄒㄩㄝˊ去ㄑㄩˋ球ㄑㄧㄡˊ個ㄍㄜˋ們˙ㄇㄣ就ㄐㄧㄡˋ黑ㄏㄟ回ㄏㄨㄟˊ已ㄧˇ經ㄐㄧㄥ吧˙ㄅㄚ隻ㄓ狗ㄍㄡˇ跑ㄆㄠˇ見ㄐㄧㄢˋ空ㄎㄨㄥ彩ㄘㄞˇ虹ㄏㄨㄥˊ冬ㄉㄨㄥ熱ㄖㄜˋ牛ㄋㄧㄡˊ喝ㄏㄜ覺ㄐㄩㄝˊ暖ㄋㄨㄢˇ冰ㄅㄧㄥ陽ㄧㄤˊ寒ㄏㄢˊ下ㄒㄧㄚˋ雨ㄩˇ哪ㄋㄚˇ字ㄗˋ是ㄕˋ指ㄓˇ嘴ㄗㄨㄟˇ巴˙ㄅㄚ動ㄉㄨㄥˋ作ㄗㄨㄛˋ吃ㄔ找ㄓㄠˇ跳ㄊㄧㄠˋ爺ㄧㄝˊ運ㄩㄣˋ帶ㄉㄞˋ跟ㄍㄣ哥ㄍㄜ蛋ㄉㄢˋ糕ㄍㄠ拿ㄋㄚˊ走ㄗㄡˇ廊ㄌㄤˊ耍ㄕㄨㄚˇ可ㄎㄜˇ以ㄧˇ路ㄌㄨˋ准ㄓㄨㄣˇ亂ㄌㄨㄢˋ丟ㄉㄧㄡ垃ㄌㄜˋ圾ㄙㄜˋ知ㄓ道ㄉㄠˋ放ㄈㄤˋ人ㄖㄣˊ每ㄇㄟˇ遊ㄧㄡˊ戲ㄒㄧˋ袋ㄉㄞˋ鼠ㄕㄨˇ豹ㄅㄠˋ樣ㄧㄤˋ種ㄓㄨㄥˇ兩ㄌㄧㄤˇ貓ㄇㄠ模ㄇㄛˊ完ㄨㄢˊ只ㄓˇ班ㄅㄢ長ㄓㄤˇ說ㄕㄨㄛ從ㄘㄨㄥˊ這ㄓㄜˋ條ㄊㄧㄠˊ線ㄒㄧㄢˋ機ㄐㄧ媽ㄇㄚ阿ㄚ姨ㄧˊ市ㄕˋ場ㄔㄤˇ買ㄇㄞˇ菜ㄘㄞˋ鴨ㄧㄚ推ㄊㄨㄟ掉ㄉㄧㄠˋ鈴ㄌㄧㄥˊ響ㄒㄧㄤˇ呢˙ㄋㄜ怎ㄗㄣˇ麼˙ㄇㄜ飯ㄈㄢˋ為ㄨㄟˋ什ㄕㄣˊ辦ㄅㄢˋ叫ㄐㄧㄠˋ擦ㄘㄚ桌ㄓㄨㄛ板ㄅㄢˇ課ㄎㄜˋ時ㄕˊ蜜ㄇㄧˋ蜂ㄈㄥ忽ㄏㄨ然ㄖㄢˊ進ㄐㄧㄣˋ突ㄊㄨ後ㄏㄡˋ雖ㄙㄨㄟ部ㄅㄨˋ還ㄏㄞˊ些ㄒㄧㄝ水ㄕㄨㄟˇ果ㄍㄨㄛˇ愛ㄞˋ朵ㄉㄨㄛˇ紅ㄏㄨㄥˊ山ㄕㄢ坡ㄆㄛ顆ㄎㄜ晶ㄐㄧㄥ鳥ㄋㄧㄠˇ樹ㄕㄨˋ停ㄊㄧㄥˊ直ㄓˊ往ㄨㄤˇ前ㄑㄧㄢˊ轉ㄓㄨㄢˇ彎ㄨㄢ倒ㄉㄠˇ退ㄊㄨㄟˋ他ㄊㄚ搗ㄉㄠˇ讓ㄖㄤˋ客ㄎㄜˋ蚊ㄨㄣˊ嗡ㄨㄥ別ㄅㄧㄝˊ圖ㄊㄨˊ書ㄕㄨ室ㄕˋ聲ㄕㄥ話ㄏㄨㄚˋ勿ㄨˋ奔ㄅㄣ坐ㄗㄨㄛˋ搬ㄅㄢ隔ㄍㄜˊ壁ㄅㄧˋ變ㄅㄧㄢˋ成ㄔㄥˊ鄰ㄌㄧㄣˊ居ㄐㄩ常ㄔㄤˊ住ㄓㄨˋ近ㄐㄧㄣˋ教ㄐㄧㄠ妹ㄇㄟˋ對ㄉㄨㄟˋ悄ㄑㄧㄠˇ謊ㄏㄨㄤˇ笑ㄒㄧㄠˋ祕ㄇㄧˋ密ㄇㄧˋ東ㄉㄨㄥ西˙ㄒㄧ事ㄕˋ著˙ㄓㄜ了˙ㄌㄜ詞ㄘˊ語ㄩˇ冒ㄇㄠˋ險ㄒㄧㄢˇ王ㄨㄤˊ挑ㄊㄧㄠˇ戰ㄓㄢˋ關ㄍㄨㄢ題ㄊㄧˊ練ㄌㄧㄢˋ習ㄒㄧˊ加ㄐㄧㄚ強ㄑㄧㄤˊ第ㄉㄧˋ結ㄐㄧㄝˊ繼ㄐㄧˋ續ㄒㄩˋ油ㄧㄡˊ次ㄘˋ數ㄕㄨˋ最ㄗㄨㄟˋ意ㄧˋ棒ㄅㄤˋ答ㄉㄚ聰ㄘㄨㄥ厲ㄌㄧˋ真ㄓㄣ案ㄢˋ試ㄕˋ再ㄗㄞˋ在ㄗㄞˋ全ㄑㄩㄢˊ隨ㄙㄨㄟˊ解ㄐㄧㄝˇ析ㄒㄧ換ㄏㄨㄢˋ讀ㄉㄨˊ係ㄒㄧˋ灰ㄏㄨㄟ做ㄗㄨㄛˋ錯ㄘㄨㄛˋ更ㄍㄥˋ步ㄅㄨˋ也ㄧㄝˇ本ㄅㄣˇ才ㄘㄞˊ整ㄓㄥˇ齊ㄑㄧˊ乾ㄍㄢ淨ㄐㄧㄥˋ掃ㄙㄠˇ拖ㄊㄨㄛ地ㄉㄧˋ手ㄕㄡˇ洗ㄒㄧˇ唸ㄋㄧㄢˋ文ㄨㄣˊ音ㄧㄣ聽ㄊㄧㄥ衣ㄧ服ㄈㄨˊ校ㄒㄧㄠˋ於ㄩˊ瓜ㄍㄨㄚ把ㄅㄚˇ葉ㄧㄝˋ面ㄇㄧㄢˋ具ㄐㄩˋ給ㄍㄟˇ送ㄙㄨㄥˋ寫ㄒㄧㄝˇ麵ㄇㄧㄢˋ粉ㄈㄣˇ功ㄍㄨㄥ終ㄓㄨㄥ所ㄙㄨㄛˇ久ㄐㄧㄡˇ車ㄔㄜ休ㄒㄧㄡ息ㄒㄧˊ鐘ㄓㄨㄥ趕ㄍㄢˇ弟ㄉㄧˋ頑ㄨㄢˊ皮ㄆㄧˊ床ㄔㄨㄤˊ搖ㄧㄠˊ尾ㄨㄟˇ外ㄨㄞˋ毛ㄇㄠˊ邊ㄅㄧㄢ碗ㄨㄢˇ被ㄅㄟˋ收ㄕㄡ繩ㄕㄥˊ爬ㄆㄚˊ警ㄐㄧㄥˇ察ㄔㄚˊ局ㄐㄩˊ遇ㄩˋ主ㄓㄨˇ告ㄍㄠˋ訴ㄙㄨˋ輕ㄑㄧㄥ包ㄅㄠ蘋ㄆㄧㄥˊ能ㄋㄥˊ鍋ㄍㄨㄛ煮ㄓㄨˇ早ㄗㄠˇ安ㄢ圍ㄨㄟˊ圓ㄩㄢˊ拍ㄆㄞ馬ㄇㄚˇ奇ㄑㄧˊ怪ㄍㄨㄞˋ鉛ㄑㄧㄢ筆ㄅㄧˇ店ㄉㄧㄢˋ闆ㄅㄢˇ站ㄓㄢˋ叔ㄕㄨ口ㄎㄡˇ華ㄏㄨㄚˊ幫ㄅㄤ忙ㄇㄤˊ謝ㄒㄧㄝˋ祝ㄓㄨˋ福ㄈㄨˊ姐ㄐㄧㄝˇ仔ㄗˇ細ㄒㄧˋ趣ㄑㄩˋ誰ㄕㄟˊ故ㄍㄨˋ聞ㄨㄣˊ鼻ㄅㄧˊ香ㄒㄧㄤ用ㄩㄥˋ陪ㄆㄟˊ病ㄅㄧㄥˋ力ㄌㄧˋ踩ㄘㄞˇ噴ㄆㄣ四ㄙˋ處ㄔㄨˋ鞋ㄒㄧㄝˊ傘ㄙㄢˇ濺ㄐㄧㄢˋ月ㄩㄝˋ嘻ㄒㄧ招ㄓㄠ呼ㄏㄨ呵ㄏㄜ欠ㄑㄧㄢˋ填ㄊㄧㄢˊ魚ㄩˊ格ㄍㄜˊ三ㄙㄢ件ㄐㄧㄢˋ借ㄐㄧㄝˋ像ㄒㄧㄤˋ塘ㄊㄤˊ夜ㄧㄝˋ套ㄊㄠˋ情ㄑㄧㄥˊ排ㄆㄞˊ掛ㄍㄨㄚˋ接ㄐㄧㄝ散ㄙㄢˋ料ㄌㄧㄠˋ新ㄒㄧㄣ杯ㄅㄟ松ㄙㄨㄥ枝ㄓ汁ㄓ池ㄔˊ河ㄏㄜˊ游ㄧㄡˊ滿ㄇㄢˇ牆ㄑㄧㄤˊ片ㄆㄧㄢˋ物ㄨˋ畫ㄏㄨㄚˋ疊ㄉㄧㄝˊ白ㄅㄞˊ箱ㄒㄧㄤ糖ㄊㄤˊ紙ㄓˇ羊ㄧㄤˊ腳ㄐㄧㄠˇ臺ㄊㄞˊ色ㄙㄜˋ草ㄘㄠˇ裝ㄓㄨㄤ貼ㄊㄧㄝ踏ㄊㄚˋ輛ㄌㄧㄤˋ量ㄌㄧㄤˋ隊ㄉㄨㄟˋ雙ㄕㄨㄤ雲ㄩㄣˊ飄ㄆㄧㄠ飲ㄧㄣˇ但ㄉㄢˋ假ㄐㄧㄚˇ元ㄩㄢˊ先ㄒㄧㄢ冷ㄌㄥˇ切ㄑㄧㄝ刷ㄕㄨㄚ厚ㄏㄡˋ原ㄩㄢˊ又ㄧㄡˋ反ㄈㄢˇ哇ㄨㄚ哭ㄎㄨ問ㄨㄣˋ因ㄧㄣ她ㄊㄚ如ㄖㄨˊ島ㄉㄠˇ幾ㄐㄧˇ序ㄒㄩˋ影ㄧㄥˇ或ㄏㄨㄛˋ房ㄈㄤˊ折ㄓㄜˊ晴ㄑㄧㄥˊ木ㄇㄨˋ牙ㄧㄚˊ特ㄊㄜˋ玫ㄇㄟˊ瑰ㄍㄨㄟ痛ㄊㄨㄥˋ瘦ㄕㄡˋ皂ㄗㄠˋ相ㄒㄧㄤ睡ㄕㄨㄟˋ示ㄕˋ積ㄐㄧ肚ㄉㄨˋ肥ㄈㄟˊ腿ㄊㄨㄟˇ茶ㄔㄚˊ蕉ㄐㄧㄠ表ㄅㄧㄠˇ設ㄕㄜˋ跌ㄉㄧㄝ身ㄕㄣ連ㄌㄧㄢˊ選ㄒㄩㄢˇ醫ㄧ間ㄐㄧㄢ電ㄉㄧㄢˋ順ㄕㄨㄣˋ頸ㄐㄧㄥˇ餓ㄜˋ騎ㄑㄧˊ鹿ㄌㄨˋ點ㄉㄧㄢˇ低ㄉㄧ傳ㄔㄨㄢˊ各ㄍㄜˋ合ㄏㄜˊ夏ㄒㄧㄚˋ工ㄍㄨㄥ慢ㄇㄢˋ方ㄈㄤ林ㄌㄧㄣˊ架ㄐㄧㄚˋ森ㄙㄣ樓ㄌㄡˊ殼ㄎㄜˊ泳ㄩㄥˇ海ㄏㄞˇ澡ㄗㄠˇ理ㄌㄧˇ甜ㄊㄧㄢˊ發ㄈㄚ盒ㄏㄜˊ短ㄉㄨㄢˇ組ㄗㄨˇ舉ㄐㄩˇ襪ㄨㄚˋ貝ㄅㄟˋ越ㄩㄝˋ風ㄈㄥ句ㄐㄩˋ叮ㄉㄧㄥ吱ㄓ吹ㄔㄨㄟ呱ㄍㄨㄚ咚ㄉㄨㄥ哈ㄏㄚ哩ㄌㄧ喳ㄔㄚ喵ㄇㄧㄠ寶ㄅㄠˇ屋ㄨ按ㄢˋ敲ㄑㄧㄠ春ㄔㄨㄣ梯ㄊㄧ汪ㄨㄤ沙ㄕㄚ淅ㄒㄧ滴ㄉㄧ火ㄏㄨㄛˇ烏ㄨ爆ㄅㄠˋ珠ㄓㄨ田ㄊㄧㄢˊ盤ㄆㄢˊ秋ㄑㄧㄡ窗ㄔㄨㄤ聊ㄌㄧㄠˊ脖ㄅㄛˊ船ㄔㄨㄢˊ落ㄌㄨㄛˋ蛙ㄨㄚ蝸ㄨㄛ講ㄐㄧㄤˇ轟ㄏㄨㄥ迎ㄧㄥˊ醒ㄒㄧㄥˇ重ㄓㄨㄥˋ隆ㄌㄨㄥˊ雀ㄑㄩㄝˋ雷ㄌㄟˊ青ㄑㄧㄥ頂ㄉㄧㄥˇ頭ㄊㄡˊ麻ㄇㄚˊ鼓ㄍㄨˇ龍ㄌㄨㄥˊ龜ㄍㄨㄟ二ㄦˋ帽ㄇㄠˋ斷ㄉㄨㄢˋ旁ㄆㄤˊ求ㄑㄧㄡˊ法ㄈㄚˇ疑ㄧˊ破ㄆㄛˋ等ㄉㄥˇ養ㄧㄤˇ義ㄧˋ與ㄩˇ聯ㄌㄧㄢˊ擬ㄋㄧˇ其ㄑㄧˊ首ㄕㄡˇ頁ㄧㄝˋ向ㄒㄧㄤˋ年ㄋㄧㄢˊ拉ㄌㄚ溫ㄨㄣ丁ㄉㄧㄥ丙ㄅㄧㄥˇ並ㄅㄧㄥˋ中ㄓㄨㄥ乙ㄧˇ亡ㄨㄤˊ享ㄒㄧㄤˇ位ㄨㄟˋ信ㄒㄧㄣˋ候ㄏㄡˋ健ㄐㄧㄢˋ備ㄅㄟˋ僥ㄐㄧㄠˇ兆ㄓㄠˋ克ㄎㄜˋ兒ㄦˊ兔ㄊㄨˋ入ㄖㄨˋ八ㄅㄚ共ㄍㄨㄥˋ冠ㄍㄨㄢˋ刀ㄉㄠ刻ㄎㄜˋ剛ㄍㄤ努ㄋㄨˇ勇ㄩㄥˇ匕ㄅㄧˇ十ㄕˊ博ㄅㄛˊ即ㄐㄧˊ卻ㄑㄩㄝˋ參ㄘㄢ受ㄕㄡˋ另ㄌㄧㄥˋ名ㄇㄧㄥˊ君ㄐㄩㄣ呀˙ㄧㄚ品ㄆㄧㄣˇ哎ㄞ啊˙ㄚ單ㄉㄢ嚇ㄒㄧㄚˋ困ㄎㄨㄣˋ圈ㄑㄩㄢ國ㄍㄨㄛˊ土ㄊㄨˇ埋ㄇㄞˊ塊ㄎㄨㄞˋ壞ㄏㄨㄞˋ士ㄕˋ夫ㄈㄨ妙ㄇㄧㄠˋ嬰ㄧㄥ孩ㄏㄞˊ定ㄉㄧㄥˋ容ㄖㄨㄥˊ寵ㄔㄨㄥˇ寸ㄘㄨㄣˋ左ㄗㄨㄛˇ巧ㄑㄧㄠˇ己ㄐㄧˇ幸ㄒㄧㄥˋ幺ㄧㄠ座ㄗㄨㄛˋ康ㄎㄤ建ㄐㄧㄢˋ弄ㄋㄨㄥˋ形ㄒㄧㄥˊ待ㄉㄞˋ急ㄐㄧˊ惜ㄒㄧˊ憾ㄏㄢˋ應ㄧㄥ抬ㄊㄞˊ抱ㄅㄠˋ拘ㄐㄩ拼ㄆㄧㄣ捉ㄓㄨㄛ捕ㄅㄨˇ捲ㄐㄩㄢˇ提ㄊㄧˊ握ㄨㄛˋ摔ㄕㄨㄞ操ㄘㄠ擺ㄅㄞˇ攤ㄊㄢ敢ㄍㄢˇ斤ㄐㄧㄣ日ㄖˋ昏ㄏㄨㄣ易ㄧˋ晚ㄨㄢˇ普ㄆㄨˇ暗ㄢˋ期ㄑㄧ末ㄇㄛˋ束ㄕㄨˋ某ㄇㄡˇ棵ㄎㄜ椅ㄧˇ楚ㄔㄨˇ槍ㄑㄧㄤ標ㄅㄧㄠ正ㄓㄥˋ歲ㄙㄨㄟˋ比ㄅㄧˇ汗ㄏㄢˋ決ㄐㄧㄝˊ注ㄓㄨˋ洞ㄉㄨㄥˋ活ㄏㄨㄛˊ流ㄌㄧㄡˊ浪ㄌㄤˋ淹ㄧㄢ清ㄑㄧㄥ渴ㄎㄜˇ湯ㄊㄤ準ㄓㄨㄣˇ演ㄧㄢˇ澆ㄐㄧㄠ灘ㄊㄢ烤ㄎㄠˇ無ㄨˊ煎ㄐㄧㄢ照ㄓㄠˋ燃ㄖㄢˊ燒ㄕㄠ牠ㄊㄚ珍ㄓㄣ現ㄒㄧㄢˋ琴ㄑㄧㄣˊ由ㄧㄡˊ甲ㄐㄧㄚˇ當ㄉㄤ盆ㄆㄣˊ目ㄇㄨˋ眾ㄓㄨㄥˋ石ㄕˊ硬ㄧㄥˋ神ㄕㄣˊ禮ㄌㄧˇ稱ㄔㄥ立ㄌㄧˋ竟ㄐㄧㄥˋ符ㄈㄨˊ算ㄙㄨㄢˋ築ㄓㄨˊ簡ㄐㄧㄢˇ約ㄩㄝ級ㄐㄧˊ累ㄌㄟˋ絲ㄙ綠ㄌㄩˋ縫ㄈㄥˊ缺ㄑㄩㄝ群ㄑㄩㄣˊ背ㄅㄟ胖ㄆㄤˋ自ㄗˋ舌ㄕㄜˊ舒ㄕㄨ般ㄅㄢ艘ㄙㄡ芽ㄧㄚˊ苦ㄎㄨˇ莓ㄇㄟˊ蓋ㄍㄞˋ藏ㄘㄤˊ號ㄏㄠˋ蛛ㄓㄨ蜘ㄓ螃ㄆㄤˊ蟹ㄒㄧㄝˋ血ㄒㄧㄝˇ行ㄒㄧㄥˊ術ㄕㄨˋ裁ㄘㄞˊ裙ㄑㄩㄣˊ觀ㄍㄨㄢ角ㄐㄧㄠˇ言ㄧㄢˊ訝ㄧㄚˋ詢ㄒㄩㄣˊ該ㄍㄞ護ㄏㄨˋ讚ㄗㄢˋ豆ㄉㄡˋ貌ㄇㄠˋ販ㄈㄢˋ貴ㄍㄨㄟˋ費ㄈㄟˋ賞ㄕㄤˇ賣ㄇㄞˋ賽ㄙㄞˋ贏ㄧㄥˊ足ㄗㄨˊ跺ㄉㄨㄛˋ軍ㄐㄩㄣ辛ㄒㄧㄣ辶ㄔㄨㄛˋ迷ㄇㄧˊ通ㄊㄨㄥ遲ㄔˊ遺ㄧˊ郊ㄐㄧㄠ醋ㄘㄨˋ雞ㄐㄧ需ㄒㄩ靜ㄐㄧㄥˋ非ㄈㄟ顏ㄧㄢˊ類ㄌㄟˋ食ㄕˊ餐ㄘㄢ驚ㄐㄧㄥ骨ㄍㄨˇ體ㄊㄧˇ魔ㄇㄛˊ鴉ㄧㄚ鴕ㄊㄨㄛˊ黃ㄏㄨㄤˊ農ㄋㄨㄥˊ且ㄑㄧㄝˇ升ㄕㄥ喉ㄏㄡˊ女ㄋㄩˇ戴ㄉㄞˋ楊ㄧㄤˊ母ㄇㄨˇ洋ㄧㄤˊ消ㄒㄧㄠ猴ㄏㄡˊ罵ㄇㄚˋ耳ㄦˇ親ㄑㄧㄣ調ㄉㄧㄠˋ韻ㄩㄣˋ仙ㄒㄧㄢ企ㄑㄧˋ勵ㄌㄧˋ商ㄕㄤ囉˙ㄌㄨㄛ城ㄔㄥˊ堡ㄅㄠˇ增ㄗㄥ夠ㄍㄡˋ徒ㄊㄨˊ徽ㄏㄨㄟ恭ㄍㄨㄥ探ㄊㄢˋ泰ㄊㄞˋ淇ㄑㄧˊ淋ㄌㄧㄣˊ滑ㄏㄨㄚˊ熊ㄒㄩㄥˊ獎ㄐㄧㄤˇ獨ㄉㄨˊ獸ㄕㄡˋ盃ㄅㄟ碟ㄉㄧㄝˊ章ㄓㄤ箭ㄐㄧㄢˋ複ㄈㄨˋ迪ㄉㄧˊ達ㄉㄚˊ餅ㄅㄧㄥˇ鵝ㄜˊ";
+const Z_DICT = {};
+REM_DICT_STR.replace(/([\u4e00-\u9fff])([\u3105-\u312f\u02ca\u02c7\u02cb\u02d9]+)/g, (m, a, b) => { Z_DICT[a] = b; return ""; });
+
+let showZy = true;
+function toggleZyDisplay() {
+  showZy = !showZy;
+  $("zyToggleBtn").textContent = showZy ? "🔤 注音：開" : "🔤 注音：關";
+  if (!$("remHub").hidden) openRemedialHub();
+  if (!$("remQuizView").hidden && remState.curQ) renderRemQuestion();
+}
+
+function zcHtml(c, y) {
+  let t = "";
+  y = y.replace(/[ˊˇˋ]/, m => (t = m, ""));
+  return `<span class="zc"><span class="ch">${c}</span><span class="zy"><span class="zb">${y}</span>${t ? `<span class="tn">${t}</span>` : ""}</span></span>`;
+}
+
+function renderSentenceZy(s, forceOn = true) {
+  const active = showZy && forceOn;
+  const a = [...s].map(c => ({ c, y: active ? Z_DICT[c] : undefined }));
+  let o = "";
+  a.forEach((t, i) => {
+    let y = t.y;
+    if (t.c === "長" && !(i && "班校".includes(a[i - 1].c)) && !(a[i + 1] && a[i + 1].c === "頸")) y = "ㄔㄤˊ";
+    if (t.c === "種" && a[i + 1] && a[i + 1].c === "的") y = "ㄓㄨㄥˋ";
+    if (y && (t.c === "一" || t.c === "不")) {
+      const n = a[i + 1] && a[i + 1].y;
+      if (t.c === "一" && a[i - 1] && a[i + 1] && a[i - 1].c === a[i + 1].c) y = "˙ㄧ";
+      else if (n) {
+        if (n.includes("ˋ")) y = t.c === "一" ? "ㄧˊ" : "ㄅㄨˊ";
+        else if (t.c === "一" && !n.includes("˙")) y = "ㄧˋ";
+      }
+    }
+    if (t.c === "「") o += '<span class="hl-target">「';
+    else if (t.c === "」") o += "」</span>";
+    else o += y ? zcHtml(t.c, y) : t.c;
+  });
+  return o;
+}
+
+const REM_CATS = [{"n": "選注音", "ic": "🔊", "m": ["🐣", "🐰"], "t": "cloze", "x": "ans", "sz": 0, "oz": 0, "br": 0, "g": 3, "Q": "「春天」的「春」，注音是？|ㄔㄨㄣ|ㄔㄣ|ㄓㄨㄣ\n「秋天」的「秋」，注音是？|ㄑㄧㄡ|ㄑㄧㄠ|ㄐㄧㄡ\n「冬天」的「冬」，注音是？|ㄉㄨㄥ|ㄉㄥ|ㄊㄨㄥ\n「火車」的注音是？|ㄏㄨㄛˇ ㄔㄜ|ㄏㄨㄛˋ ㄔㄜ|ㄏㄨㄛˇ ㄑㄩ\n「看見」的注音是？|ㄎㄢˋ ㄐㄧㄢˋ|ㄎㄢˇ ㄐㄧㄢˋ|ㄎㄢˋ ㄐㄧㄢˊ\n「快樂」的注音是？|ㄎㄨㄞˋ ㄌㄜˋ|ㄎㄨㄞˇ ㄌㄜˋ|ㄎㄨㄞˋ ㄌㄜˇ\n哪一個字和「住」唸得一樣？|祝|叫|要\n哪一個字和「樹」唸得一樣？|數|說|書\n哪一個字和「校」唸得一樣？|笑|小|消\n「媽媽」的「媽」，注音是？|ㄇㄚ|ㄇㄚˊ|ㄇㄚˇ\n「馬」，注音是？|ㄇㄚˇ|ㄇㄚ|ㄇㄚˋ\n「罵」，注音是？|ㄇㄚˋ|ㄇㄚˇ|ㄇㄚ", "TIP": ["唸出聲音，再找聲母、韻母最像的注音。", "聲調也要看清楚，ˊ ˇ ˋ 不一樣，聲音就不一樣。", "唸得一樣的字叫同音字，要連聲調一起比。", "聲調不同，字和意思就不同。"]}, {"n": "選國字", "ic": "✍️", "m": ["🦊", "🐻"], "t": "cloze", "x": "ans", "sz": 1, "oz": 0, "br": 0, "g": 3, "Q": "我幫小狗□澡。|洗|喜|西\n我要□手。|洗|喜|西\n弟弟很□歡吃糖。|喜|洗|西\n天黑的時□，我回家了。|候|後|喉\n放學□，我去玩。|後|候|喉\n現在是什麼時□？|候|後|喉\n太□從東邊升起。|陽|楊|洋\n今天的太□很大。|陽|楊|洋\n冬天的□光很溫暖。|陽|洋|楊\n小魚在水裡□泳。|游|遊|油\n我喜歡玩□戲。|遊|游|油\n弟弟學□泳。|游|遊|油\n□上有鳥。|樹|數|書\n我會□一到十。|數|樹|書\n公園裡有一棵大□。|樹|數|書", "TIP": ["「洗」有三點水，和水有關；「喜歡」是高興。", "「時候」的「候」，「以後」的「後」，不要寫錯。", "「太陽、陽光」的「陽」有耳朵旁。", "「游泳」和水有關，「遊戲」是玩。", "「樹」有木字旁，「數」是算一算。"]}, {"n": "部首", "ic": "🧱", "m": ["🐼", "🐸"], "t": "cloze", "x": "ans", "sz": 1, "oz": 1, "br": 0, "g": 3, "Q": "「打」的部首是哪一個？|手部|水部|木部\n「拉」的部首是哪一個？|手部|立部|足部\n「抱」的部首是哪一個？|手部|口部|女部\n「媽」的部首是哪一個？|女部|馬部|火部\n「姐」的部首是哪一個？|女部|且部|口部\n「妹」的部首是哪一個？|女部|木部|口部\n「說」的部首是哪一個？|言部|口部|八部\n「話」的部首是哪一個？|言部|舌部|口部\n「請」的部首是哪一個？|言部|青部|月部\n「洗」的部首是哪一個？|水部|先部|火部\n「河」的部首是哪一個？|水部|可部|口部\n「游」的部首是哪一個？|水部|方部|子部\n「樹」的部首是哪一個？|木部|寸部|又部\n「桌」的部首是哪一個？|木部|日部|匕部\n「林」的部首是哪一個？|木部|土部|日部", "TIP": ["手部的字和手的動作有關。", "女部的字和女生、親人有關。", "言部的字和說話有關。", "水部的字常和水有關。", "木部的字和樹木有關。"]}, {"n": "詞義題", "ic": "🔍", "m": ["🐣", "🐰"], "t": "mean", "g": 2, "Q": "老師今天穿得很「漂亮」。|美麗|光亮|美好\n公園裡的花開得很「美麗」。|漂亮|很吵|很臭\n我很「想念」奶奶。|思念|希望|想要\n小明很「思念」出遠門的爸爸。|想念|討厭|忘記\n院子裡飛來「好多」蝴蝶。|很多|不多|太多\n天上有「許多」星星。|很多|很少|沒有\n大家都很「開心」的唱歌。|高興|生氣|吵鬧\n考一百分，我好「高興」。|開心|難過|害怕\n請你「張開」眼睛看大家。|睜開|開始|閉上\n小鳥「睜開」了眼睛。|打開眼睛|閉起眼睛|揉揉眼睛\n慶生會那天，大家玩得很「開心」。|快樂|難過|喜歡\n看到好朋友，我覺得很「快樂」。|高興|害怕|傷心\n我和同學「一起」去打球。|一同|一家|一個\n我們「一同」去公園玩。|一起|一個人|不要\n「快」過年了，我好高興。|就要|快樂|不會\n天「快」黑了，我們回家吧。|就要|已經|不會\n我「看到」一隻狗跑過來。|看見|看著|看過\n我「看見」天空有彩虹。|看到|看不見|不想看\n冬天喝熱牛奶，覺得很「溫暖」。|暖和|冰冷|很熱\n太陽出來了，天氣好「暖和」。|溫暖|寒冷|下雨\n哪一個字是指「嘴巴的動作」？|吃|找|跳\n哪一個字是指「眼睛的動作」？|看|吃|跑\n我「和」爺爺到公園運動。|跟|要|帶\n哥哥「和」我一起吃蛋糕。|跟|拿|吃\n小朋友「不要」在走廊玩耍。|不可以|不想要|不喜歡\n路上「不准」亂丟垃圾。|不可以|可以|不知道\n放學了，「大家」都回家了。|每個人|很多人|一個人\n「人人」都喜歡玩遊戲。|每個人|一個人|沒有人\n袋鼠跳得跟花豹「一樣」遠。|相同|不同|一種\n兩隻小貓「一模一樣」。|完全相同|完全不同|只有一隻\n班長說從這條線「起跑」。|開始跑|一起跑|起來跑\n飛機要「起飛」了。|開始飛|一起飛|不會飛\n媽媽「跟」阿姨到市場買菜。|和|帶|請\n小鴨「跟」著媽媽走。|跟隨|推開|丟掉\n門鈴「怎麼」一直響呢？|怎麼會|怎麼樣|怎麼辦\n小狗「怎麼」不吃飯呢？|為什麼|怎麼辦|怎麼樣\n老師叫我們「擦一下」桌子。|擦一擦|擦一次|擦兩次\n請你「看一下」黑板。|看一看|看一次|看兩次\n上課時，一隻蜜蜂「忽然」飛進來。|突然|然後|雖然\n天空「突然」下起大雨。|忽然|然後|雖然\n大家「都是」好朋友。|全部是|有些是|還不是\n這些水果「都是」我愛吃的。|全部是|有些是|不是\n「一朵朵」小紅花開在山坡上。|很多朵|一朵|兩朵\n「一顆顆」星星亮晶晶。|很多顆|一顆|兩顆\n兩隻小鳥在樹上「一直」唱歌。|不停的|一下子|直直的\n請你「一直」往前走。|不轉彎|一下子|倒退走\n他很愛搗蛋，真讓人「討厭」。|不喜歡|不客氣|不放心\n蚊子嗡嗡叫，真「討人厭」。|讓人不喜歡|讓人很高興|讓人想吃\n「別」在圖書室大聲說話。|不要|別人|分開\n走廊上「請勿」奔跑。|請不要|請你跑|請坐下\n他搬來我家隔壁，變成我的「鄰居」。|住很近的人|常搬家的人|住一起的人\n「同學」是什麼人？|一起上課的人|一起住的人|教書的人\n妹妹跟爸爸說「悄悄話」。|又小聲又祕密的話|大聲的笑話|說謊的話\n「祕密」是什麼？|不想讓別人知道的事|大家都知道的事|好吃的東西", "TIP": null, "sz": 1, "oz": 1, "br": 0, "x": "def"}, {"n": "量詞", "ic": "🍎", "m": ["🐼", "🐸"], "t": "cloze", "g": 3, "Q": "媽媽要我穿上一□外套。|件|片|雙\n我有一□新衣服。|件|條|雙\n老師說了一□好玩的事。|件|隻|朵\n天上飄著一□白雲。|朵|隻|個\n花園裡開了一□紅花。|朵|杯|件\n我送給媽媽三□小花。|朵|隻|張\n我們到飲料店買了兩□果汁。|杯|個|條\n媽媽喝了一□牛奶。|杯|把|枝\n桌上有三□水。|杯|隻|件\n爸爸買了一□新桌子。|張|條|杯\n我畫了一□圖。|張|枝|隻\n媽媽給我一□紙。|張|杯|條\n院子裡有一□小鳥。|隻|杯|張\n池塘裡有兩□小鴨。|隻|條|件\n樹上跑來一□松鼠。|隻|杯|朵\n河裡有一□小魚。|條|張|杯\n前面有一□長長的路。|條|張|杯\n紙上畫了一□長長的線。|條|朵|件\n我有一□鉛筆。|枝|張|件\n書包裡有兩□筆。|枝|杯|朵\n老師拿著一□粉筆。|枝|張|隻\n路上有一□紅色的車。|輛|隻|張\n我家有一□腳踏車。|輛|條|枝\n停車場有三□車。|輛|條|枝\n我借了一□書。|本|張|枝\n書包裡有兩□故事書。|本|杯|件\n圖書室有很多□書。|本|朵|隻\n弟弟吃了一□糖。|顆|條|隻\n夜空有好多□星星。|顆|張|杯\n樹上掛著一□蘋果。|顆|條|張", "TIP": ["「件」可以用來數衣服和事情。", "「朵」可以用來數花和雲。", "裝在杯子裡的水和果汁，用「杯」來數。", "桌子、紙和圖畫，常用「張」來數。", "小動物用「隻」來數。", "長長的東西，像魚和路，用「條」來數。", "筆用「枝」來數。", "車子用「輛」來數。", "書用「本」來數。", "小小圓圓的東西，像星星和糖，用「顆」來數。"], "sz": 1, "oz": 1, "br": 0, "x": "ans"}, {"n": "疊詞", "ic": "🌼", "m": ["🐥", "🐹"], "t": "cloze", "g": 3, "Q": "小紅花「一朵朵」開在山坡上。「一朵朵」是什麼意思？|很多朵|只有一朵|沒有花\n草地上開滿□小花。|一朵朵|一顆顆|一隻隻\n天上有□白雲飄過。|一朵朵|一張張|一杯杯\n夜空裡，星星「一顆顆」亮晶晶。「一顆顆」是什麼意思？|很多顆|只有一顆|沒有星星\n媽媽洗了□紅紅的蘋果。|一顆顆|一隻隻|一條條\n樹上掛著□圓圓的果子。|一顆顆|一朵朵|一張張\n小朋友「一個個」排好隊。「一個個」是什麼意思？|一個接著一個|只有一個|沒有人\n同學□走上臺。|一個個|一朵朵|一杯杯\n弟弟把玩具□放進箱子。|一個個|一朵朵|一杯杯\n草地上有「一隻隻」小羊。「一隻隻」是什麼意思？|很多隻|只有一隻|沒有小羊\n池塘裡游著□小鴨。|一隻隻|一朵朵|一件件\n樹上站著□小鳥。|一隻隻|一張張|一杯杯\n河裡游著「一條條」小魚。「一條條」是什麼意思？|很多條|只有一條|沒有魚\n水裡有□小魚在游。|一條條|一朵朵|一件件\n地上畫著□長長的線。|一條條|一朵朵|一杯杯\n牆上貼著「一張張」圖畫。「一張張」是什麼意思？|很多張|只有一張|沒有圖畫\n桌上放著□圖畫紙。|一張張|一朵朵|一隻隻\n地上散著□紙。|一張張|一顆顆|一杯杯\n月亮□的，像一個大盤子。|圓圓|彎彎|長長\n天上的月亮□的，像一條小船。|彎彎|圓圓|長長\n長頸鹿的脖子□的。|長長|圓圓|彎彎\n小貓□的走過來，沒有聲音。|輕輕|重重|大大\n他□的關門，怕吵醒弟弟。|輕輕|重重|大大\n媽媽□的拍拍寶寶。|輕輕|重重|大大\n蝸牛□的爬上樹。|慢慢|快快|重重\n烏龜□的往前走。|慢慢|快快|重重\n老爺爺□的走過馬路。|慢慢|快快|重重", "TIP": ["「一朵朵」就是很多朵。", "「一顆顆」就是很多顆。", "「一個個」就是一個接著一個。", "「一隻隻」就是很多隻。", "「一條條」就是很多條。", "「一張張」就是很多張。", "疊詞可以讓句子更生動，像「圓圓」、「彎彎」、「長長」。", "「輕輕」是很輕、很小聲的樣子。", "「慢慢」是不快的樣子。"], "sz": 1, "oz": 1, "br": 0, "x": "ans"}, {"n": "擬聲詞", "ic": "🔔", "m": ["🐷", "🐮"], "t": "cloze", "g": 3, "Q": "打雷時，天空傳來□的聲音。|轟隆轟隆|滴答滴答|吱吱喳喳\n烏雲來了，雷聲□響。|轟隆轟隆|喵喵喵喵|哈哈哈哈\n火山爆發，□響個不停。|轟隆轟隆|滴答滴答|咚咚咚咚\n小雨滴喜歡唱歌，□。|淅哩淅哩|轟隆轟隆|吱吱喳喳\n春天的雨，□的下著。|淅哩淅哩|轟隆轟隆|汪汪汪汪\n窗外下著小雨，□的聲音真好聽。|淅哩淅哩|轟隆轟隆|哈哈哈哈\n樹上的小鳥□叫個不停。|吱吱喳喳|轟隆轟隆|淅哩淅哩\n麻雀們□的聊天。|吱吱喳喳|轟隆轟隆|汪汪汪汪\n早上，窗外的小鳥□唱歌。|吱吱喳喳|轟隆轟隆|滴答滴答\n小狗□叫，好像在說歡迎回來。|汪汪|喵喵|呱呱\n看門的大狗□叫。|汪汪|喵喵|呱呱\n小黑狗對著我□叫。|汪汪|喵喵|呱呱\n小貓□叫，好像肚子餓了。|喵喵|汪汪|呱呱\n白貓□叫著要吃魚。|喵喵|汪汪|呱呱\n夜裡，屋頂上的貓□叫。|喵喵|汪汪|呱呱\n池塘邊的青蛙□叫。|呱呱|喵喵|汪汪\n小鴨□叫著找媽媽。|呱呱|喵喵|汪汪\n下雨了，田裡的青蛙□叫。|呱呱|喵喵|汪汪\n有人在門外□敲門。|咚咚|汪汪|沙沙\n大鼓□響。|咚咚|汪汪|沙沙\n弟弟用力跳，地板□響。|咚咚|汪汪|沙沙\n水龍頭沒關好，水□的滴。|滴答滴答|轟隆轟隆|吱吱喳喳\n牆上的時鐘□走著。|滴答滴答|轟隆轟隆|吱吱喳喳\n下雨天，水珠□掉下來。|滴答滴答|轟隆轟隆|吱吱喳喳\n風吹過樹葉，發出□的聲音。|沙沙沙|咚咚咚|汪汪汪\n腳踩在落葉上，□響。|沙沙沙|咚咚咚|汪汪汪\n秋天的風吹起來，樹葉□響。|沙沙沙|咚咚咚|汪汪汪\n門鈴□響，客人來了。|叮咚|咚咚|汪汪\n按下電鈴，□一聲。|叮咚|咚咚|汪汪\n電梯到了，□一聲。|叮咚|咚咚|汪汪\n弟弟看了笑話書，□大笑。|哈哈|哇哇|汪汪\n大家聽了故事，開心的□大笑。|哈哈|哇哇|汪汪\n爸爸講了好笑的事，全家□笑。|哈哈|哇哇|汪汪\n小寶寶餓了，□大哭。|哇哇|哈哈|汪汪\n弟弟跌倒了，痛得□大哭。|哇哇|哈哈|汪汪\n小寶寶睡醒了，□哭。|哇哇|哈哈|汪汪", "TIP": ["「轟隆轟隆」是打雷的聲音。", "「淅哩淅哩」是小雨的聲音。", "「吱吱喳喳」是小鳥叫的聲音。", "「汪汪」是狗叫的聲音。", "「喵喵」是貓叫的聲音。", "「呱呱」是青蛙和鴨子叫的聲音。", "「咚咚」是敲東西的聲音。", "「滴答滴答」是時鐘和水滴的聲音。", "「沙沙沙」是風吹樹葉的聲音。", "「叮咚」是門鈴的聲音。", "「哈哈」是大笑的聲音。", "「哇哇」是大哭的聲音。"], "sz": 1, "oz": 1, "br": 0, "x": "ans"}, {"n": "連接詞與關聯詞", "ic": "🔗", "m": ["🦄", "🐯"], "t": "cloze", "g": 3, "Q": "小元跑步跌倒，□痛得哇哇大哭。|所以|但是|只要\n天氣很冷，□我穿上厚外套。|所以|可是|如果\n弟弟肚子餓了，□吃了三碗飯。|所以|可是|如果\n□下大雨，我們不能去公園。|因為|所以|可是\n□我生病了，媽媽帶我去看醫生。|因為|所以|如果\n小明很高興，□他考了一百分。|因為|所以|還是\n□你功課沒做完，就不能出去玩。|如果|所以|然後\n□下雨，我們就在家看書。|如果|所以|然後\n□你想吃糖，就要先刷牙。|如果|但是|然後\n我們是去爬山，□去看電影呢？|還是|就是|都是\n你想喝果汁，□喝牛奶？|還是|所以|如果\n明天是晴天，□雨天呢？|還是|然後|可是\n我想玩姐姐的玩具，□她不借給我。|可是|所以|如果\n我很想去玩，□今天要寫功課。|可是|所以|因為\n弟弟很小，□他很會畫畫。|可是|所以|因為\n我先洗手，□吃飯。|然後|可是|如果\n我先刷牙，□睡覺。|然後|可是|因為\n先打開門，□走進房間。|然後|所以|可是\n我□用肥皂洗手，□吃飯。|先／再|又／又|有／有\n□寫功課，□出去玩。|先／再|一邊／一邊|有的／有的\n媽媽□洗菜，□切菜。|先／再|又／又|有／有\n小明□騎著腳踏車，□唱歌。|一邊／一邊|有的／有的|先／再\n妹妹□吃蛋糕，□喝果汁。|一邊／一邊|先／再|又／又\n媽媽□看書，□喝茶。|一邊／一邊|先／再|有／有\n長頸鹿的腿□瘦□長。|又／又|再／再|有／有\n這朵花□紅□香。|又／又|先／再|有／有\n小貓□小□可愛。|又／又|先／再|有／有\n媽媽種的玫瑰花，□是紅色，□是白色。|有的／有的|一次／一次|一個／一個\n公園裡的小朋友，□在跳繩，□在玩球。|有的／有的|先／再|又／又\n桌上的水果，□是蘋果，□是香蕉。|有的／有的|先／再|又／又\n□下雨，爸爸□去收衣服。|一／就|又／又|有／有\n弟弟□回到家，□去洗手。|一／就|先／再|又／又\n我□聽到鐘聲，□跑出去玩。|一／就|又／又|有／有\n她□我的鄰居，□我的好朋友。|是／也是|要／也要|有／也有\n王老師□我們的老師，□我們的朋友。|是／也是|有／也有|要／也要\n小花□我的貓，□我的家人。|是／也是|有／也有|要／也要\n我愛看書，他□愛看書。|也|都|只\n我喜歡吃蘋果，妹妹□喜歡。|也|都|只\n你去公園，我□去公園。|也|都|只\n爸爸□媽媽一起去買菜。|和|可是|所以\n我□弟弟在玩積木。|和|可是|所以\n小貓□小狗是好朋友。|和|可是|所以", "TIP": ["「所以」用在原因後面，說出結果。", "「因為」用來說明原因。", "「如果」是假設，後面常接「就」。", "「還是」用來問「選哪一個」。", "「可是」是轉折，前後的意思是相反的。", "「然後」表示接下來要做的事。", "「先…再…」說明做事的順序。", "「一邊…一邊…」是同時做兩件事。", "「又…又…」說明兩個特點。", "「有的…有的…」是把東西分成不同的幾種。", "「一…就…」表示一做完，馬上做下一件事。", "「是…也是…」說一個人同時是兩種人。", "「也」表示和前面一樣。", "「和」可以把兩個人或兩樣東西連在一起。"], "sz": 1, "oz": 1, "br": 0, "x": "ans"}, {"n": "成組詞語", "ic": "🧩", "m": ["🐶", "🐱"], "t": "cloze", "g": 3, "Q": "我□穿襪子，□穿鞋子。|先／再|又／又|有／有\n□洗澡，□睡覺。|先／再|一邊／一邊|是／也是\n□舉手，□回答問題。|先／再|又／又|有的／有的\n爸爸□走路，□唱歌。|一邊／一邊|先／再|有的／有的\n哥哥□寫功課，□吃點心。|一邊／一邊|先／再|又／又\n小鳥□飛，□叫。|一邊／一邊|先／再|有／有\n森林裡的動物，□在睡覺，□在吃東西。|有的／有的|先／再|又／又\n海邊的貝殼，□大，□小。|有的／有的|一邊／一邊|先／再\n書架上的書，□是故事書，□是圖畫書。|有的／有的|先／再|又／又\n小明□學生，□班長。|是／也是|有／也有|要／也要\n媽媽□老師，□我的好朋友。|是／也是|有／也有|要／也要\n他□小朋友，□小畫家。|是／也是|有／也有|要／也要\n這顆蘋果□大□紅。|又／又|先／再|有的／有的\n弟弟□哭□笑。|又／又|先／再|有／有\n西瓜□圓□甜。|又／又|先／再|有的／有的\n我□看到彩虹，□大叫起來。|一／就|又／又|有／有\n小狗□看到我，□跑過來。|一／就|又／又|有／有\n弟弟□吃完飯，□去玩。|一／就|又／又|先／再\n我和弟弟分工合作，□搬桌子，□掃地。|一個／一個|一次／一次|一起／一起\n兩個小朋友，□畫畫，□唱歌。|一個／一個|一次／一次|一起／一起\n哥哥和我整理房間，□掃地，□擦桌子。|一個／一個|一次／一次|一起／一起\n樹上的小鳥，□跳過來，□跳過去。|一下子／一下子|一點點／一點點|是不是／是不是\n風□大，□小。|一下子／一下子|一點點／一點點|是不是／是不是\n天氣□熱，□冷。|一下子／一下子|一點點／一點點|是不是／是不是\n我們一起去公園玩，□？|好不好|會不會|先／再\n請你把球傳給我，□？|好不好|會不會|先／再\n我可以看一下書，□？|好不好|會不會|先／再\n你□想去公園玩呢？|是不是|好不好|越來越\n這本書□你的呢？|是不是|好不好|越來越\n天空□要下雨了呢？|是不是|好不好|越來越\n你□幫我開門？|能不能|好不好|越來越\n我們□在這裡玩球？|能不能|好不好|越來越\n在圖書室□吃東西？|能不能|好不好|越來越\n明天□下雨呢？|會不會|好不好|越來越\n小鳥□唱歌呢？|會不會|好不好|越來越\n弟弟□游泳呢？|會不會|好不好|越來越\n夏天到了，天氣□熱。|越來越|先|還是\n弟弟吃了好多，肚子□大。|越來越|先|還是\n天黑了，月亮□亮。|越來越|先|還是\n鉛筆盒裡有□的鉛筆。|長長短短|大大小小|高高低低\n這裡有很多□的樓房。|高高低低|長長短短|大大小小\n書包裡有□的糖果。|大大小小|高高低低|長長短短", "TIP": ["「先…再…」說明哪件事先做，哪件事後做。", "「一邊…一邊…」是同時做兩件事。", "「有的…有的…」是把東西分成不同的幾種。", "「是…也是…」說一個人同時是兩種人。", "「又…又…」說明兩個特點。", "「一…就…」表示一做完，馬上做下一件事。", "「一個…一個…」是兩個人，各做不同的事。", "「一下子…一下子…」說事情很快就變來變去。", "「好不好」是用來問對方同不同意。", "「是不是」是用來問事情對不對。", "「能不能」是用來問可不可以做到。", "「會不會」是用來問事情會不會發生。", "「越來越」說事情慢慢變得更多、更大。", "「長長短短」、「高高低低」是意思相反的兩個詞，說有各種不同。"], "sz": 1, "oz": 1, "br": 0, "x": "ans"}, {"n": "疑問詞組", "ic": "❓", "m": ["🐨", "🐧"], "t": "cloze", "g": 3, "Q": "我們一起玩球，□？|好不好|有沒有|哪裡\n請你借我一枝筆，□？|好不好|有沒有|誰\n今天我們吃麵，□？|好不好|有沒有|誰\n你□想去公園玩呢？|是不是|誰|哪裡\n這本書□你的呢？|是不是|誰|哪裡\n天空□要下雨了呢？|是不是|誰|哪裡\n你□幫我開門？|能不能|誰|哪裡\n我們□在這裡玩球？|能不能|誰|什麼\n在圖書室□吃東西？|能不能|誰|哪裡\n明天□下雨呢？|會不會|誰|哪裡\n小鳥□唱歌呢？|會不會|誰|哪裡\n弟弟□游泳呢？|會不會|誰|什麼\n你□吃蘋果？|要不要|誰|哪裡\n你□跟我一起去？|要不要|誰|哪裡\n天氣冷，你□穿外套？|要不要|誰|什麼\n你□寫完功課？|有沒有|誰|哪裡\n書包裡□鉛筆？|有沒有|誰|哪裡\n你□看到我的帽子？|有沒有|誰|哪裡\n二加二等於四，□？|對不對|誰|哪裡\n我說的□？|對不對|誰|哪裡\n這個字這樣寫，□？|對不對|誰|哪裡\n我□看一下你的書？|可不可以|誰|哪裡\n媽媽，我□吃一顆糖？|可不可以|誰|哪裡\n我□坐在你旁邊？|可不可以|誰|哪裡\n你□吃青菜？|喜不喜歡|誰|哪裡\n你□這本書？|喜不喜歡|誰|哪裡\n你□畫畫？|喜不喜歡|誰|什麼\n你□去公園玩？|想不想|誰|哪裡\n你□養一隻小狗？|想不想|誰|哪裡\n你□喝果汁？|想不想|誰|哪裡\n□在敲門？|誰|哪裡|什麼\n□把杯子打破了？|誰|哪裡|什麼\n□是你的好朋友？|誰|哪裡|什麼\n你手上拿著□？|什麼|誰|哪裡\n你喜歡吃□水果？|什麼|誰|哪裡\n這是□聲音？|什麼|誰|哪裡\n你要去□玩？|哪裡|誰|什麼\n我的書包在□？|哪裡|誰|什麼\n學校在□？|哪裡|誰|什麼\n你□哭了？|為什麼|誰|哪裡\n小鳥□會飛？|為什麼|誰|哪裡\n弟弟□不吃飯？|為什麼|誰|哪裡\n下雨了，我們□？|怎麼辦|誰|哪裡\n我的鉛筆斷了，□？|怎麼辦|誰|哪裡\n我找不到書包，□？|怎麼辦|誰|哪裡", "TIP": ["「好不好」是問對方同不同意。", "「是不是」是問事情對不對、是不是這樣。", "「能不能」是問可不可以做到。", "「會不會」是問事情會不會發生，或會不會做。", "「要不要」是問對方想不想要。", "「有沒有」是問有或是沒有。", "「對不對」是問對還是不對。", "「可不可以」是請求別人同意。", "「喜不喜歡」是問喜歡或不喜歡。", "「想不想」是問對方想要或不想要。", "「誰」是用來問人。", "「什麼」是用來問東西或事情。", "「哪裡」是用來問地方。", "「為什麼」是用來問原因。", "「怎麼辦」是問要用什麼方法。"], "sz": 1, "oz": 1, "br": 0, "x": "ans"}, {"n": "其他詞語選填", "ic": "✏️", "m": ["🦊", "🐻"], "t": "cloze", "g": 2, "Q": "院子裡□小鳥在唱歌。|有|把|叫\n桌上□一本書。|有|把|叫\n全家一起做家事，家裡才會□又整齊。|乾淨|掃地|拖地\n我的手洗得好□。|乾淨|掃地|拖地\n老師叫小明□唸課文。|大聲|聲音|喜歡\n請你□說，我聽不見。|大聲|聲音|喜歡\n那個穿紅衣服的人□校長。|就是|都是|於是\n我最愛吃的水果□西瓜。|就是|都是|於是\n我把樹葉□一個大面具。|做成|寫成|送給\n媽媽把麵粉□好吃的蛋糕。|做成|寫成|送給\n功課寫完了，我□可以去打球。|終於|所以|可是\n等了好久，公車□來了。|終於|所以|可是\n看了很久的書，□讓眼睛休息。|就要|所以|可是\n天快黑了，我們□回家。|就要|所以|可是\n一聽到放學鐘聲，大家□趕快回家。|就|又|還\n一下課，我□跑去玩。|就|又|還\n弟弟很頑皮，□在床上跳來跳去。|一直|一邊|不但\n小狗□搖尾巴。|一直|一邊|不但\n外面□著毛毛雨。|下|吹|打\n天空□起大雨。|下|吹|打\n請你□我這邊。|過來|過去|起來\n媽媽叫我□吃飯。|過來|過去|起來\n弟弟□一碗飯吃完了。|把|被|是\n我□玩具收好了。|把|被|是\n你在打球，我在跳繩，我們□在運動。|都|也|還\n全班同學□來了。|都|也|還\n弟弟走丟了，還好遇到好心的□帶他去警察局。|路人|家人|主人\n我在路上問□，他告訴我怎麼走。|路人|家人|主人\n他輕輕的□門關上。|把|是|在\n我□書包放在桌上。|把|是|在\n我愛看書，他□愛看書。|也|都|只\n我喜歡吃蘋果，妹妹□喜歡吃蘋果。|也|都|只\n小明□寫完功課，所以不能出去玩。|還沒|已經|可以\n飯還在鍋裡，媽媽□煮好。|還沒|已經|可以\n我□太陽公公說早安。|向|會|有\n小朋友□奶奶問好。|向|會|有\n大家手□手，圍成了一個圓。|拉著|跟著|拍著\n媽媽□我的手過馬路。|拉著|跟著|拍著\n□了！這些蝴蝶為什麼都不會飛呢？|奇怪|太好|開始\n□，我的鉛筆怎麼不見了？|奇怪|太好|開始\n那家飯店的老闆，□他的爸爸。|就是|都是|於是\n站在門口的人□我的叔叔。|就是|都是|於是\n小華幫了我很多忙，我要□他。|謝謝|喜歡|祝福\n姐姐教我寫字，我要□她。|謝謝|喜歡|祝福\n我來仔細□，誰說的故事最有趣。|聽一聽|叫一叫|聞一聞\n我用鼻子□，花好香。|聞一聞|聽一聽|叫一叫\n我□老師說早安。|向|叫|陪\n弟弟□媽媽說謝謝。|向|叫|陪\n謝謝你的□，我的病已經好了。|祝福|生氣|難過\n大家的□讓我很開心。|祝福|生氣|難過\n弟弟用力踩水，噴得四處都是□。|水花|雨鞋|雨傘\n小魚跳出水面，濺起一朵□。|水花|雨鞋|雨傘\n我跟小月□打球。|一起|生氣|難過\n放學後，我們□回家。|一起|生氣|難過\n客人一進門，老闆就笑嘻嘻的□。|打招呼|打呵欠|打拍子\n在路上遇到老師，我要□。|打招呼|打呵欠|打拍子", "TIP": null, "sz": 1, "oz": 1, "br": 0, "x": "ans"}, {"n": "句子意思", "ic": "🗣️", "m": ["🐷", "🐮"], "t": "cloze", "x": "ans", "sz": 1, "oz": 1, "br": 0, "g": 3, "Q": "「爸爸一邊走路，一邊唱歌。」和哪一句意思相同？|爸爸同時走路和唱歌|爸爸只有走路|爸爸只有唱歌\n「妹妹一邊吃蛋糕，一邊喝果汁。」和哪一句意思相同？|妹妹吃蛋糕時，也在喝果汁|妹妹先吃完蛋糕，再喝果汁|妹妹只喝果汁\n「哥哥一邊寫功課，一邊聽故事。」和哪一句意思相同？|哥哥同時寫功課和聽故事|哥哥先聽故事，再寫功課|哥哥只聽故事\n「爸爸快回來了。」和哪一句意思相同？|爸爸就要回來了|爸爸已經回來了|爸爸不會回來了\n「天快黑了。」和哪一句意思相同？|天就要黑了|天已經黑了|天不會黑\n「春天快到了。」和哪一句意思相同？|春天就要到了|春天已經到了|春天不會來\n「猴子把我的帽子拿走了。」和哪一句意思相同？|我的帽子被猴子拿走了|猴子的帽子被我拿走了|猴子和我都沒有戴帽子\n「小貓把魚吃掉了。」和哪一句意思相同？|魚被小貓吃掉了|小貓被魚吃掉了|魚沒有被吃掉\n「弟弟把杯子打破了。」和哪一句意思相同？|杯子被弟弟打破了|弟弟被杯子打破了|杯子沒有破\n「小狗看起來很開心。」和哪一句意思相同？|小狗好像很開心|小狗非常不開心|小狗讓人很開心\n「小貓看起來很餓。」和哪一句意思相同？|小貓好像很餓|小貓一點都不餓|小貓讓人很餓\n「天空看起來要下雨。」和哪一句意思相同？|天空好像要下雨|天空不會下雨|天空正在下雨\n「樹上的果子吃也吃不完。」和哪一句意思相同？|果子很多|不想吃果子|果子不好吃\n「這些糖果，我吃也吃不完。」和哪一句意思相同？|糖果很多|我不想吃|糖果不好吃\n「這本書很長，看也看不完。」和哪一句意思相同？|這本書很長|我不想看書|這本書不好看", "TIP": ["「一邊…一邊…」是同時做兩件事。", "「快…了」是就要發生，還沒有發生。", "「把」字句和「被」字句，要看清楚誰做了動作。", "「看起來」是好像，不是一定。", "「吃也吃不完」是說東西非常多。"]}].map(c => ({
+  ...c,
+  Q: c.Q.split("\n").map(l => l.split("|"))
+}));
+
+// ========== 3. 星空寶物兌換商店（5 大類，每類 5 個普通商品 + 1 個集滿隱藏特殊大獎） ==========
+const SHOP_DATA = [
+  {
+    id: "pets",
+    name: "🧸 可愛萌寵館",
+    items: [
+      { id: "p1", name: "小柴犬", emoji: "🐕", cost: 3 },
+      { id: "p2", name: "小橘貓", emoji: "🐈", cost: 3 },
+      { id: "p3", name: "小熊貓", emoji: "🐼", cost: 4 },
+      { id: "p4", name: "垂耳兔", emoji: "🐰", cost: 4 },
+      { id: "p5", name: "小企鵝", emoji: "🐧", cost: 5 }
+    ],
+    special: { name: "彩虹獨角獸", emoji: "🦄", desc: "集滿萌寵館全部 5 隻動物，傳說中的彩虹獨角獸降臨啦！" }
+  },
+  {
+    id: "snacks",
+    name: "🍰 點心王國",
+    items: [
+      { id: "s1", name: "草莓蛋糕", emoji: "🍰", cost: 3 },
+      { id: "s2", name: "珍珠奶茶", emoji: "🧋", cost: 3 },
+      { id: "s3", name: "霜淇淋", emoji: "🍦", cost: 4 },
+      { id: "s4", name: "甜甜圈", emoji: "🍩", cost: 4 },
+      { id: "s5", name: "小熊餅乾", emoji: "🍪", cost: 5 }
+    ],
+    special: { name: "夢幻糖果城堡", emoji: "🏰", desc: "集滿點心王國全部美味點心，夢幻糖果城堡為你打開大門！" }
+  },
+  {
+    id: "stationery",
+    name: "✏️ 文具百寶箱",
+    items: [
+      { id: "st1", name: "彩虹鉛筆", emoji: "✏️", cost: 3 },
+      { id: "st2", name: "魔法調色盤", emoji: "🎨", cost: 3 },
+      { id: "st3", name: "閃亮星星章", emoji: "🌟", cost: 4 },
+      { id: "st4", name: "故事魔法書", emoji: "📚", cost: 4 },
+      { id: "st5", name: "探險小書包", emoji: "🎒", cost: 5 }
+    ],
+    special: { name: "智慧金皇冠", emoji: "👑", desc: "集滿文具百寶箱全部文具，榮獲「認字小博士智慧金皇冠」！" }
+  },
+  {
+    id: "space",
+    name: "🚀 太空探險隊",
+    items: [
+      { id: "sp1", name: "衝鋒小火箭", emoji: "🚀", cost: 3 },
+      { id: "sp2", name: "小小太空人", emoji: "👨‍🚀", cost: 4 },
+      { id: "sp3", name: "光環土星", emoji: "🪐", cost: 4 },
+      { id: "sp4", name: "外星好朋友", emoji: "👾", cost: 5 },
+      { id: "sp5", name: "許願流星", emoji: "🌠", cost: 5 }
+    ],
+    special: { name: "黃金飛碟號", emoji: "🛸", desc: "集滿太空探險隊全部裝備，駕駛超酷的黃金飛碟號遨遊宇宙！" }
+  },
+  {
+    id: "dino",
+    name: "🦖 恐龍樂園",
+    items: [
+      { id: "d1", name: "小暴龍", emoji: "🦖", cost: 3 },
+      { id: "d2", name: "長頸腕龍", emoji: "🦕", cost: 4 },
+      { id: "d3", name: "神祕恐龍蛋", emoji: "🥚", cost: 4 },
+      { id: "d4", name: "叢林小鱷魚", emoji: "🐊", cost: 5 },
+      { id: "d5", name: "小海龜", emoji: "🐢", cost: 5 }
+    ],
+    special: { name: "傳說噴火神龍", emoji: "🐉", desc: "集滿恐龍樂園全部夥伴，召喚出閃耀金光的傳說噴火神龍！" }
+  }
+];
+
+let curPub = "kangxuan";
+let curSem = "1A";
+let curLessonIdx = 0;
+let memDiff = 4;
+let slowMode = false;
+let soundOn = true;
+let stars = 0;
+let unlockedItems = {};
+let curShopCat = "pets";
+let prevViewId = "menu";
+
+// 學習扶助進度儲存（星星與主系統共用）
+let remSave = { st: {}, bs: {}, wr: {}, rd: [], rv: 0 };
+
+try {
+  const savedStars = localStorage.getItem("g1_cn_stars");
+  if (savedStars !== null) stars = parseInt(savedStars, 10) || 0;
+  const savedItems = localStorage.getItem("g1_cn_items");
+  if (savedItems) unlockedItems = JSON.parse(savedItems) || {};
+  const savedRem = localStorage.getItem("g1_cn_rem");
+  if (savedRem) Object.assign(remSave, JSON.parse(savedRem) || {});
+} catch (e) {}
+
+function saveProgress() {
+  $("starCount").textContent = stars;
+  try {
+    localStorage.setItem("g1_cn_stars", String(stars));
+    localStorage.setItem("g1_cn_items", JSON.stringify(unlockedItems));
+    localStorage.setItem("g1_cn_rem", JSON.stringify(remSave));
+  } catch (e) {}
+  updateHomeBadges();
+}
+
+function addStars(n) {
+  if (n <= 0) return;
+  stars += n;
+  saveProgress();
+}
+
+const PRAISE_LIST = [
+  "好棒喔！",
+  "超厲害的！",
+  "你真聰明！",
+  "答對了，太棒了！",
+  "哇！你真是認字小天才！",
+  "一百分，好厲害喔！"
+];
+const getRandomPraise = () => PRAISE_LIST[(Math.random() * PRAISE_LIST.length) | 0];
+
+const $ = id => document.getElementById(id);
+const sh = a => {
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = (Math.random() * (i + 1)) | 0;
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+};
+
+const KEY1 = ["a", "s", "d", "f"], KEY2 = ["j", "k", "l", ";"];
+const COL = ["#e4572e", "#2e86de"], NAME = ["🔴 玩家一", "🔵 玩家二"];
+
+// 右側直式注音產生器
+function renderZhuyinCol(zyStr) {
+  let tone = "";
+  let body = zyStr;
+  if (body.startsWith("˙")) {
+    tone = "˙";
+    body = body.slice(1);
+    const chars = body.split("").map(c => `<span>${c}</span>`).join("");
+    return `<span class="zy-col"><span class="zy-tone-top">${tone}</span>${chars}</span>`;
+  }
+  const last = body.slice(-1);
+  if (["ˊ", "ˇ", "ˋ"].includes(last)) {
+    tone = last;
+    body = body.slice(0, -1);
+  }
+  const chars = body.split("").map(c => `<span>${c}</span>`).join("");
+  const toneHtml = tone ? `<span class="zy-tone-side">${tone}</span>` : "";
+  return `<span class="zy-col">${chars}${toneHtml}</span>`;
+}
+
+// ========== 4. 自然人聲語音選配與「二」字量詞口語轉換 ==========
+const VOICE_PROFILES = [
+  { label: "👩 溫柔女聲", prefer: ["HsiaoChen", "HsiaoYu", "Mei-Jia", "Google 國語", "Ting-Ting", "female"], pitch: 1.04, rateMul: 0.94, greet: "溫柔女聲準備好囉" },
+  { label: "👨 親切男聲", prefer: ["YunJhe", "Yunyang", "Kangkang", "Danny", "male"], pitch: 0.90, rateMul: 0.95, greet: "親切男聲準備好囉" },
+  { label: "🧒 可愛兒童聲", prefer: ["HsiaoYu", "HsiaoChen", "Mei-Jia", "Google 國語"], pitch: 1.38, rateMul: 1.03, greet: "大家好，我是可愛小同學" },
+  { label: "🤖 機器人聲", prefer: ["Google 國語", "Hanhan", "Zhiwei", "Yating", "YunJhe"], pitch: 0.48, rateMul: 0.88, isRobot: true, greet: "機器人小幫手啟動完成" }
+];
+let voiceProfileIdx = 0;
+let cachedVoices = [];
+
+function loadVoices() {
+  if (!("speechSynthesis" in window)) return;
+  cachedVoices = window.speechSynthesis.getVoices() || [];
+}
+if ("speechSynthesis" in window) {
+  loadVoices();
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+function getBestTaiwanVoice(profile) {
+  if (!cachedVoices.length) loadVoices();
+  const zhVoices = cachedVoices.filter(v => /zh|cmn|chinese|taiwan|mandarin/i.test(v.lang + " " + v.name));
+  const twVoices = zhVoices.filter(v => /TW|Hant|Taiwan|台灣|臺灣/i.test(v.lang + " " + v.name));
+  const pool = twVoices.length ? twVoices : zhVoices;
+  if (!pool.length) return null;
+
+  for (const kw of profile.prefer) {
+    const found = pool.find(v => v.name.toLowerCase().includes(kw.toLowerCase()));
+    if (found) return found;
+  }
+  const natural = pool.find(v => /Natural|Online|Neural|Google|Premium/i.test(v.name));
+  return natural || pool[0];
+}
+
+function cycleVoice() {
+  voiceProfileIdx = (voiceProfileIdx + 1) % VOICE_PROFILES.length;
+  const p = VOICE_PROFILES[voiceProfileIdx];
+  $("voiceBtn").textContent = `🗣️ 語音：${p.label.replace(/^[^\s]+\s/, "")}`;
+  speak(p.greet);
+}
+
+// 針對語詞中的「二」在量詞前自動改為「兩」的口語發音（單字「二」仍唸ㄦˋ）
+function normalizeSpokenChinese(rawText) {
+  let txt = String(rawText || "");
+  txt = txt.replace(/□/g, "什麼").replace(/＿/g, "什麼").replace(/／/g, "，");
+  txt = txt.replace(/二(?=[個隻朵顆條張件本輛枝杯把片雙位名次天年歲層棟間家座顆粒滴口碗盤盒包袋瓶罐])/g, "兩");
+  return txt;
+}
+
+function playRobotBeep() {
+  if (!soundOn) return;
+  try {
+    const ctx = getCtx();
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "square";
+    osc.frequency.setValueAtTime(520, now);
+    osc.frequency.setValueAtTime(780, now + 0.045);
+    gain.gain.setValueAtTime(0.06, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.09);
+  } catch (e) {}
+}
+
+function speak(text) {
+  if (!soundOn || !("speechSynthesis" in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    const profile = VOICE_PROFILES[voiceProfileIdx];
+    const cleanText = normalizeSpokenChinese(text);
+    if (profile.isRobot) playRobotBeep();
+
+    const u = new SpeechSynthesisUtterance(cleanText);
+    u.lang = "zh-TW";
+    const chosenVoice = getBestTaiwanVoice(profile);
+    if (chosenVoice) u.voice = chosenVoice;
+    u.pitch = profile.pitch;
+    u.rate = (slowMode ? 0.62 : 0.96) * profile.rateMul;
+
+    duckBgm(true);
+    u.onend = () => duckBgm(false);
+    u.onerror = () => duckBgm(false);
+
+    window.speechSynthesis.speak(u);
+  } catch (e) {
+    duckBgm(false);
+  }
+}
+
+function toggleSlow() {
+  slowMode = !slowMode;
+  const btn = $("slowBtn");
+  btn.textContent = slowMode ? "🐢 慢速唸讀：開" : "🐢 慢速唸讀：關";
+  btn.classList.toggle("slow-on", slowMode);
+  speak(slowMode ? "慢速唸讀開啟" : "正常速度");
+}
+
+// ========== 5. Web Audio 音效系統 ＋ 多曲風輕柔背景音樂引擎 ==========
+let audioCtx = null;
+let bgmOn = true;
+let bgmTimer = null;
+let bgmStep = 0;
+let curTrackKey = "home";
+let bgmMasterGain = null;
+
+function getCtx() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    bgmMasterGain = audioCtx.createGain();
+    bgmMasterGain.gain.setValueAtTime(0.16, audioCtx.currentTime);
+    bgmMasterGain.connect(audioCtx.destination);
+  }
+  if (audioCtx.state === "suspended") audioCtx.resume();
+  return audioCtx;
+}
+
+function duckBgm(isSpeaking) {
+  if (!audioCtx || !bgmMasterGain) return;
+  try {
+    const now = audioCtx.currentTime;
+    bgmMasterGain.gain.cancelScheduledValues(now);
+    bgmMasterGain.gain.linearRampToValueAtTime(isSpeaking ? 0.04 : 0.16, now + 0.18);
+  } catch (e) {}
+}
+
+// 9 種不同關卡的輕柔背景樂曲定義（八音盒、鋼琴搖籃曲、森林木琴、星空豎琴等）
+const BGM_TRACKS = {
+  home: {
+    label: "首頁晴空",
+    wave: "sine",
+    tempoMs: 420,
+    notes: [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 698.46, 523.25, 659.25, 783.99, 1046.50, 987.77, 783.99, 659.25, 587.33]
+  },
+  hub: {
+    label: "樂園漫步",
+    wave: "triangle",
+    tempoMs: 460,
+    notes: [392.00, 493.88, 587.33, 659.25, 587.33, 493.88, 440.00, 523.25, 659.25, 587.33, 493.88, 392.00, 440.00, 493.88, 523.25, 587.33]
+  },
+  flash: {
+    label: "溫馨鋼琴",
+    wave: "sine",
+    tempoMs: 560,
+    notes: [349.23, 440.00, 523.25, 659.25, 587.33, 523.25, 440.00, 392.00, 329.63, 392.00, 493.88, 587.33, 523.25, 440.00, 392.00, 349.23]
+  },
+  memory: {
+    label: "森林木琴",
+    wave: "triangle",
+    tempoMs: 390,
+    notes: [523.25, 587.33, 659.25, 783.99, 880.00, 783.99, 659.25, 587.33, 659.25, 783.99, 880.00, 1046.50, 880.00, 783.99, 659.25, 523.25]
+  },
+  listen: {
+    label: "靜謐微風",
+    wave: "sine",
+    tempoMs: 620,
+    notes: [440.00, 523.25, 659.25, 783.99, 659.25, 523.25, 493.88, 587.33, 392.00, 493.88, 659.25, 587.33, 523.25, 493.88, 440.00, 392.00]
+  },
+  battle: {
+    label: "輕快進行曲",
+    wave: "triangle",
+    tempoMs: 310,
+    notes: [523.25, 523.25, 659.25, 783.99, 659.25, 783.99, 1046.50, 783.99, 587.33, 587.33, 698.46, 880.00, 783.99, 659.25, 587.33, 493.88]
+  },
+  remHub: {
+    label: "彩虹雲朵",
+    wave: "sine",
+    tempoMs: 480,
+    notes: [493.88, 587.33, 739.99, 880.00, 739.99, 587.33, 493.88, 440.00, 493.88, 659.25, 739.99, 987.77, 880.00, 739.99, 659.25, 587.33]
+  },
+  remQuiz: {
+    label: "思考小溪",
+    wave: "sine",
+    tempoMs: 530,
+    notes: [392.00, 440.00, 523.25, 659.25, 523.25, 440.00, 392.00, 329.63, 349.23, 440.00, 523.25, 587.33, 523.25, 440.00, 392.00, 440.00]
+  },
+  shop: {
+    label: "星空水晶盒",
+    wave: "sine",
+    tempoMs: 440,
+    notes: [783.99, 987.77, 1174.66, 1318.51, 1174.66, 987.77, 880.00, 1046.50, 1174.66, 1318.51, 1567.98, 1318.51, 1174.66, 987.77, 880.00, 783.99]
+  }
+};
+
+function playCrystalNote(freq, waveType, durSec) {
+  if (!bgmOn || !soundOn) return;
+  try {
+    const ctx = getCtx();
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const overtone = ctx.createOscillator();
+    const gain = ctx.createGain();
+    const subGain = ctx.createGain();
+
+    osc.type = waveType || "sine";
+    osc.frequency.setValueAtTime(freq, now);
+
+    // 清脆水晶泛音（八度高音極輕微點綴）
+    overtone.type = "sine";
+    overtone.frequency.setValueAtTime(freq * 2, now);
+    subGain.gain.setValueAtTime(0.08, now);
+
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.28, now + 0.025);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + durSec);
+
+    osc.connect(gain);
+    overtone.connect(subGain);
+    subGain.connect(gain);
+    gain.connect(bgmMasterGain);
+
+    osc.start(now);
+    overtone.start(now);
+    osc.stop(now + durSec);
+    overtone.stop(now + durSec);
+  } catch (e) {}
+}
+
+function startBgmLoop() {
+  clearInterval(bgmTimer);
+  const track = BGM_TRACKS[curTrackKey] || BGM_TRACKS.home;
+  updateBgmBtnText();
+  if (!bgmOn) return;
+
+  bgmTimer = setInterval(() => {
+    if (!bgmOn || !soundOn) return;
+    if (audioCtx && audioCtx.state === "running") {
+      const f = track.notes[bgmStep % track.notes.length];
+      playCrystalNote(f, track.wave, (track.tempoMs / 1000) * 1.45);
+      bgmStep++;
+    }
+  }, track.tempoMs);
+}
+
+function setBgmTrack(trackKey) {
+  if (curTrackKey === trackKey && bgmTimer) return;
+  curTrackKey = trackKey;
+  bgmStep = 0;
+  startBgmLoop();
+}
+
+function updateBgmBtnText() {
+  const track = BGM_TRACKS[curTrackKey] || BGM_TRACKS.home;
+  const btn = $("bgmBtn");
+  if (!btn) return;
+  if (bgmOn) {
+    btn.textContent = `🎵 音樂：${track.label}`;
+    btn.classList.add("bgm-on");
+  } else {
+    btn.textContent = "🔇 音樂：關";
+    btn.classList.remove("bgm-on");
+  }
+}
+
+function toggleBgm() {
+  bgmOn = !bgmOn;
+  if (bgmOn) {
+    getCtx();
+    startBgmLoop();
+  } else {
+    clearInterval(bgmTimer);
+    bgmTimer = null;
+    updateBgmBtnText();
+  }
+}
+
+// 首次互動自動喚醒音訊引擎播放輕柔背景水晶音樂
+document.addEventListener("pointerdown", () => {
+  if (bgmOn && soundOn) {
+    getCtx();
+    if (!bgmTimer) startBgmLoop();
+  }
+}, { once: true });
+
+function toggleSound() {
+  soundOn = !soundOn;
+  $("sndBtn").textContent = soundOn ? "🔊 音效：開" : "🔇 音效：關";
+  if (!soundOn && "speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+  }
+}
+
+function playTone(type) {
+  if (!soundOn) return;
+  try {
+    const ctx = getCtx();
+    const now = ctx.currentTime;
+    if (type === "ok") {
+      [523.25, 659.25].forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now + idx * 0.11);
+        gain.gain.setValueAtTime(0.25, now + idx * 0.11);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.11 + 0.35);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + idx * 0.11);
+        osc.stop(now + idx * 0.11 + 0.35);
+      });
+    } else if (type === "no") {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(160, now);
+      osc.frequency.linearRampToValueAtTime(120, now + 0.25);
+      gain.gain.setValueAtTime(0.2, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.25);
+    } else if (type === "boom") {
+      // 震撼大炸彈爆炸音效（超低頻重擊＋火花爆裂＋迴響）
+      const subOsc = ctx.createOscillator();
+      const subGain = ctx.createGain();
+      subOsc.type = "sine";
+      subOsc.frequency.setValueAtTime(140, now);
+      subOsc.frequency.exponentialRampToValueAtTime(26, now + 0.65);
+      subGain.gain.setValueAtTime(0.65, now);
+      subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.68);
+      subOsc.connect(subGain);
+      subGain.connect(ctx.destination);
+      subOsc.start(now);
+      subOsc.stop(now + 0.68);
+
+      const bufferSize = Math.floor(ctx.sampleRate * 0.72);
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.24));
+      const noise = ctx.createBufferSource();
+      noise.buffer = buffer;
+      const filter = ctx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(620, now);
+      filter.frequency.exponentialRampToValueAtTime(42, now + 0.7);
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.58, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.72);
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      noise.start(now);
+      noise.stop(now + 0.72);
+    } else if (type === "fanfare") {
+      const notes = [
+        { f: 523.25, t: 0, d: 0.14 },
+        { f: 659.25, t: 0.14, d: 0.14 },
+        { f: 783.99, t: 0.28, d: 0.14 },
+        { f: 1046.5, t: 0.42, d: 0.28 },
+        { f: 783.99, t: 0.72, d: 0.16 },
+        { f: 1046.5, t: 0.90, d: 0.55 }
+      ];
+      notes.forEach(n => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(n.f, now + n.t);
+        gain.gain.setValueAtTime(0.28, now + n.t);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + n.t);
+        osc.stop(now + n.t + n.d);
+      });
+    }
+  } catch (e) {}
+}
+
+const ALL_VIEWS = ["menu", "remHub", "remQuizView", "hub", "flashView", "memView", "listenView", "game", "shopView", "lbView"];
+
+function hideAllViews() {
+  ALL_VIEWS.forEach(id => { $(id).hidden = true; });
+}
+
+function getActiveViewId() {
+  return ALL_VIEWS.find(id => !$(id).hidden) || "menu";
+}
+
+function setPub(pub, btn) {
+  curPub = pub;
+  document.querySelectorAll("#pubTabs .tab-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  menu();
+}
+
+function setSem(sem, btn) {
+  curSem = sem;
+  document.querySelectorAll("#semTabs .tab-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  menu();
+}
+
+function getLessons() {
+  return DB[curPub][curSem];
+}
+
+function getAllSemPool() {
+  const pool = [];
+  getLessons().forEach(les => {
+    les.items.forEach(([a, z, t, emo, w]) => pool.push({ a, z, t, emo, w }));
+  });
+  return pool;
+}
+
+function getRemWrongCount() {
+  return Object.values(remSave.wr).reduce((a, b) => a + b.length, 0);
+}
+
+function updateHomeBadges() {
+  const nw = getRemWrongCount();
+  if ($("homeRemBadge")) {
+    $("homeRemBadge").textContent = nw > 0
+      ? `🎯 12 大分類關卡（待複習 ${nw} 題）`
+      : `🎯 12 大分類關卡・點此開始`;
+  }
+  const grandUnlockedCount = SHOP_DATA.filter(cat => cat.items.every(it => unlockedItems[it.id])).length;
+  if ($("homeShopBadge")) {
+    $("homeShopBadge").textContent = `⭐ 已解鎖 ${grandUnlockedCount} / ${SHOP_DATA.length} 座特殊大獎`;
+  }
+  if ($("homeNextRewardHint")) {
+    let affordable = null;
+    let cheapestLocked = null;
+    for (const cat of SHOP_DATA) {
+      for (const it of cat.items) {
+        if (!unlockedItems[it.id]) {
+          if (stars >= it.cost && (!affordable || it.cost < affordable.cost)) affordable = it;
+          if (!cheapestLocked || it.cost < cheapestLocked.cost) cheapestLocked = it;
+        }
+      }
+    }
+    if (affordable) {
+      $("homeNextRewardHint").innerHTML = `🎁 你現在有 <b>${stars} 顆星</b>，已經可以去兌換「${affordable.emoji} ${affordable.name}」（需 ${affordable.cost} 顆星）囉！`;
+    } else if (cheapestLocked) {
+      const need = cheapestLocked.cost - stars;
+      $("homeNextRewardHint").innerHTML = `🌟 再收集 <b>${need} 顆星</b>，就能換到「${cheapestLocked.emoji} ${cheapestLocked.name}」囉！`;
+    } else {
+      $("homeNextRewardHint").innerHTML = `👑 太神啦！你已經集滿五大館全部 25 件寶物與 5 座傳說特殊大獎！`;
+    }
+  }
+  if ($("homeTrophyStrip")) {
+    $("homeTrophyStrip").innerHTML = SHOP_DATA.map(cat => {
+      const owned = cat.items.filter(it => unlockedItems[it.id]).length;
+      const done = owned === 5;
+      return `<div class="trophy-pill ${done ? "done" : ""}" onclick="setShopCat('${cat.id}');openShop()" style="cursor:pointer">
+        <span style="font-size:24px">${done ? cat.special.emoji : "🔒"}</span>
+        <span>${cat.name.replace(/^[^\s]+\s/, "")} (${owned}/5)</span>
+      </div>`;
+    }).join("");
+  }
+}
+
+function focusTextbook() {
+  const el = $("textbookSection");
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+// 畫面1：首頁總表
+function menu() {
+  clearInterval(tk);
+  clearTimeout(nt);
+  phase = "";
+  $("win").hidden = true;
+  hideAllViews();
+  $("menu").hidden = false;
+  $("mainTitle").textContent = "✏️ 一年級國語認字遊樂園";
+  setBgmTrack("home");
+
+  const lessons = getLessons();
+  $("grid").innerHTML = lessons.map((les, i) => {
+    const chars = les.items.map(it => it[0]).join("");
+    return `<button class="lv" onclick="openHub(${i})">
+      <div>📖 <span class="lesson-title">${les.title}</span></div>
+      <small>${chars}</small>
+    </button>`;
+  }).join("");
+  updateHomeBadges();
+}
+
+// ========== 6. 國語學習扶助關卡邏輯 ==========
+let remState = {
+  catIdx: 0,
+  isReview: false,
+  rvList: null,
+  seq: [],
+  i: 0,
+  score: 0,
+  ok: 0,
+  combo: 0,
+  wrong: [],
+  curQ: null,
+  opts: [],
+  locked: false,
+  rst: 0,
+  waitTimer: null
+};
+
+function clearRemWaitTimer() {
+  if (remState.waitTimer) {
+    clearInterval(remState.waitTimer);
+    remState.waitTimer = null;
+  }
+}
+
+function openRemedialHub() {
+  clearInterval(tk);
+  clearTimeout(nt);
+  clearRemWaitTimer();
+  phase = "";
+  hideAllViews();
+  $("remHub").hidden = false;
+  $("mainTitle").textContent = "🌈 國語學習扶助大冒險";
+  $("remWrongCount").textContent = getRemWrongCount();
+  setBgmTrack("remHub");
+
+  $("remCatGrid").innerHTML = REM_CATS.map((c, idx) => {
+    const gotStars = remSave.st[idx] || 0;
+    const wrLen = (remSave.wr[idx] || []).length;
+    return `<button class="rem-cat-btn bg${idx % 3}" onclick="startRemCat(${idx})">
+      <span class="rem-cat-ic">${c.ic}</span>
+      <div class="rem-cat-info">
+        <div class="rem-cat-name">${renderSentenceZy(c.n, true)}</div>
+        <div class="rem-cat-meta">共 ${c.Q.length} 題 ｜ ⭐ ${gotStars}/10 ${wrLen ? `｜ 📒 待複習 ${wrLen}` : ""}</div>
+      </div>
+    </button>`;
+  }).join("");
+}
+
+function startRemCat(catIdx) {
+  clearRemWaitTimer();
+  const C = REM_CATS[catIdx];
+  const N = C.Q.length;
+  const g = C.g;
+  const arr = [];
+  for (let k = 0; k < N / g; k++) {
+    for (let j = 0; j < g; j++) {
+      arr.push([3 * k + 14 * j, g * k + j]);
+    }
+  }
+  const seq = arr.sort((x, y) => x[0] - y[0]).map(x => x[1]);
+  remState = {
+    catIdx,
+    isReview: false,
+    rvList: null,
+    seq,
+    i: 0,
+    score: 0,
+    ok: 0,
+    combo: 0,
+    wrong: [],
+    curQ: null,
+    opts: [],
+    locked: false,
+    rst: 0,
+    waitTimer: null
+  };
+  hideAllViews();
+  $("remQuizView").hidden = false;
+  setBgmTrack("remQuiz");
+  renderRemQuestion();
+}
+
+function startRemReview() {
+  clearRemWaitTimer();
+  const list = [];
+  REM_CATS.forEach((c, idx) => {
+    (remSave.wr[idx] || []).forEach(s => list.push({ c: idx, s }));
+  });
+  if (!list.length) {
+    hideAllViews();
+    $("remQuizView").hidden = false;
+    setBgmTrack("remQuiz");
+    $("remQuizView").innerHTML = `
+      <div class="rem-q-card">
+        <div style="font-size:64px">🎉</div>
+        <div class="rem-q-text">${renderSentenceZy("目前沒有錯題，太棒了！", true)}</div>
+        <div class="rem-sub-hint">只要在任何關卡答錯題目，都會自動收錄進錯題本反覆練習喔！</div>
+      </div>
+      <button class="big p" onclick="openRemedialHub()">⬅ 回學習扶助關卡</button>
+    `;
+    return;
+  }
+  const rvList = sh(list);
+  remState = {
+    catIdx: rvList[0].c,
+    isReview: true,
+    rvList,
+    seq: rvList.map((_, k) => k),
+    i: 0,
+    score: 0,
+    ok: 0,
+    combo: 0,
+    wrong: [],
+    curQ: null,
+    opts: [],
+    locked: false,
+    rst: 0,
+    waitTimer: null
+  };
+  hideAllViews();
+  $("remQuizView").hidden = false;
+  setBgmTrack("remQuiz");
+  renderRemQuestion();
+}
+
+function renderRemQuestion() {
+  clearRemWaitTimer();
+  const st = remState;
+  const entry = st.isReview ? st.rvList[st.seq[st.i]] : null;
+  if (entry) st.catIdx = entry.c;
+  const C = REM_CATS[st.catIdx];
+  const si = entry ? entry.s : st.seq[st.i];
+  const q = C.Q[si];
+  const N = st.isReview ? st.rvList.length : C.Q.length;
+  const isPractice = si % C.g !== 0;
+
+  st.curQ = q;
+  st.curSi = si;
+  st.locked = false;
+  st.opts = sh(q.slice(1).map((txt, idx) => [txt, idx === 0]));
+
+  const qFormatted = (C.br ? renderSentenceZy(q[0], C.sz).replace(/／/g, "<br>") : renderSentenceZy(q[0], C.sz))
+    .replace(/□/g, '<span class="blank-line"></span>');
+  const subHint = q[0].includes("□")
+    ? renderSentenceZy("哪一個放進空格最好？", true)
+    : (q[0].includes("？") ? "" : renderSentenceZy("「」裡的意思是？", true));
+
+  $("remQuizView").innerHTML = `
+    <div class="rem-top">
+      <button class="tool-btn" onclick="openRemedialHub()">⬅ 關卡選單</button>
+      <span>${st.isReview ? "📒 錯題複習本" : C.ic + " " + C.n}（第 ${st.i + 1} / ${N} 題）</span>
+      <span>⭐ 答對 ${st.ok} ${st.combo > 1 ? `🔥連對 ${st.combo}` : ""}</span>
+    </div>
+    <div class="rem-bar"><i style="width:${(st.i / N) * 100}%"></i></div>
+    <div class="rem-mascot" id="remMascot">${C.m[isPractice ? 1 : 0]}</div>
+    <div class="rem-q-card">
+      <span class="rem-badge ${isPractice || st.isReview ? "b2" : ""}">
+        ${st.isReview ? `📒 錯題複習（${C.n}）` : (isPractice ? "🌈 加強練習" : "🎯 挑戰題")}
+      </span>
+      <div class="rem-q-text">${qFormatted}</div>
+      ${subHint ? `<div class="rem-sub-hint">${subHint}</div>` : ""}
+      <div style="margin-top:10px">
+        <button class="tool-btn" onclick="speakRemQ()">🔊 唸題目</button>
+      </div>
+    </div>
+    <div class="rem-opts">
+      ${st.opts.map((opt, idx) => `
+        <button class="rem-opt c${idx}" onclick="pickRemOpt(${idx})">${renderSentenceZy(opt[0], C.oz)}</button>
+      `).join("")}
+    </div>
+    <div id="remFbArea"></div>
+  `;
+}
+
+function speakRemQ() {
+  if (!remState.curQ) return;
+  speak(remState.curQ[0]);
+}
+
+function buildRemExpl(C, q, si) {
+  const m = (q[0].match(/「(.+?)」/) || [])[1];
+  const a = q[1].split("／");
+  const isCloze = q[0].includes("□");
+  let n = 0;
+  let h = `<b>💡 ${renderSentenceZy("解析小幫手", true)}</b><br>`;
+  if (isCloze) {
+    h += renderSentenceZy("答案是「" + a.join("」和「") + "」。", true) + "<br>";
+    h += renderSentenceZy("放進去讀讀看：", true) + "<br>";
+    h += renderSentenceZy(q[0].replace(/□/g, () => "「" + a[n++] + "」"), C.sz);
+  } else if (C.x === "def") {
+    const isAsk = q[0].includes("？");
+    h += renderSentenceZy(
+      q[0].includes("哪一個字")
+        ? "「" + q[1] + "」是「" + m + "」。"
+        : (isAsk ? "「" + m + "」就是「" + q[1] + "」。" : "「" + m + "」的意思就是「" + q[1] + "」。"),
+      true
+    );
+    if (!isAsk) {
+      h += "<br>" + renderSentenceZy("換成「" + q[1] + "」讀讀看：", true) + "<br>";
+      h += renderSentenceZy(q[0].replace("「" + m + "」", "「" + q[1] + "」"), true);
+    }
+  } else {
+    h += renderSentenceZy("答案是「", true) + renderSentenceZy(q[1], C.oz) + renderSentenceZy("」。", true);
+  }
+  if (C.TIP) {
+    const tipText = C.TIP[Math.floor(si / C.g)];
+    if (tipText) h += "<br>✨ " + renderSentenceZy(tipText, C.sz);
+  }
+  return h;
+}
+
+function pickRemOpt(optIdx) {
+  const st = remState;
+  if (st.locked) return;
+  st.locked = true;
+  clearRemWaitTimer();
+
+  const C = REM_CATS[st.catIdx];
+  const q = st.curQ;
+  const si = st.curSi;
+  const N = st.isReview ? st.rvList.length : C.Q.length;
+  const isRight = st.opts[optIdx][1];
+  const btns = document.querySelectorAll(".rem-opt");
+
+  btns.forEach((b, j) => {
+    b.disabled = true;
+    if (st.opts[j][1]) b.classList.add("ok");
+    else if (j === optIdx) b.classList.add("no");
+  });
+
+  const mascot = $("remMascot");
+  const nextLabel = st.i === N - 1 ? "查看闖關結果 🎉" : "下一題 ➡️";
+  let fbTitle = "";
+
+  if (isRight) {
+    st.ok++;
+    st.combo++;
+    st.score += 10 + (st.combo > 2 ? 5 : 0);
+    mascot.textContent = "🥳";
+    playTone("ok");
+    let extraNote = "";
+    if (st.isReview) {
+      remSave.wr[st.catIdx] = (remSave.wr[st.catIdx] || []).filter(x => x !== si);
+      const rKey = `${st.catIdx}:${si}`;
+      if (!remSave.rd.includes(rKey) && remSave.rv < 30) {
+        remSave.rd.push(rKey);
+        remSave.rv++;
+        st.rst++;
+        addStars(1);
+        extraNote = "<br>⭐ 錯題複習成功，已移出錯題本並獲得 1 顆星星！";
+      } else {
+        extraNote = "<br>✅ 太棒了！這題已經成功學會，移出錯題本囉！";
+      }
+      saveProgress();
+    }
+    fbTitle = `<div style="font-size:24px;font-weight:700;color:#15803d">⭕ ${renderSentenceZy("答對了！", true)}${extraNote}</div>`;
+    speak("答對了");
+
+    $("remFbArea").innerHTML = `
+      ${fbTitle}
+      <div style="margin:10px 0">
+        <button class="big g" id="remNextBtn" onclick="nextRemQ()">${nextLabel}</button>
+      </div>
+      <div class="rem-expl">${buildRemExpl(C, q, si)}</div>
+    `;
+  } else {
+    st.combo = 0;
+    const wrongItem = C.t === "mean" ? ((q[0].match(/「(.+?)」/) || [])[1] || q[1]) : q[1];
+    st.wrong.push(wrongItem);
+    mascot.textContent = "🥺";
+    playTone("no");
+
+    const wList = remSave.wr[st.catIdx] || (remSave.wr[st.catIdx] = []);
+    if (!wList.includes(si)) {
+      wList.push(si);
+      saveProgress();
+    }
+    const reviewNote = st.isReview
+      ? "<br>📒 這題還留在錯題本裡，等一下還要再練習一次喔！"
+      : "<br>📒 已自動收進「錯題複習本」，等一下可以重複練習！";
+
+    fbTitle = `<div style="font-size:23px;font-weight:700;color:#b91c1c">💪 ${renderSentenceZy("沒關係！", true)} 答案是「${renderSentenceZy(q[1], C.oz)}」${reviewNote}</div>`;
+    speak("沒關係，請先看解析，答案是，" + q[1]);
+
+    let secLeft = 5;
+    $("remFbArea").innerHTML = `
+      ${fbTitle}
+      <div style="margin:10px 0">
+        <button class="big g rem-next-wait" id="remNextBtn" disabled onclick="nextRemQ()">⏳ 請先看解析（${secLeft} 秒）</button>
+      </div>
+      <div class="rem-expl">${buildRemExpl(C, q, si)}</div>
+    `;
+
+    st.waitTimer = setInterval(() => {
+      secLeft--;
+      const btn = $("remNextBtn");
+      if (!btn) {
+        clearRemWaitTimer();
+        return;
+      }
+      if (secLeft > 0) {
+        btn.textContent = `⏳ 請先看解析（${secLeft} 秒）`;
+      } else {
+        clearRemWaitTimer();
+        btn.disabled = false;
+        btn.classList.remove("rem-next-wait");
+        btn.textContent = nextLabel;
+      }
+    }, 1000);
+  }
+}
+
+function nextRemQ() {
+  clearRemWaitTimer();
+  const st = remState;
+  const N = st.isReview ? st.rvList.length : REM_CATS[st.catIdx].Q.length;
+  st.i++;
+  if (st.i < N) {
+    renderRemQuestion();
+  } else {
+    finishRemQuiz();
+  }
+}
+
+function finishRemQuiz() {
+  clearRemWaitTimer();
+  const st = remState;
+  playTone("fanfare");
+  const left = getRemWrongCount();
+  if (st.isReview) {
+    $("remQuizView").innerHTML = `
+      <div class="rem-q-card">
+        <div style="font-size:68px">📒</div>
+        <div style="font-size:40px;font-weight:700;color:#4c1d95">${st.ok} / ${st.rvList.length} 題答對</div>
+        <div class="rem-q-text" style="margin-top:8px">${renderSentenceZy(left > 0 ? "還有錯題需要繼續練習喔！" : "錯題全部清空，太厲害了！", true)}</div>
+        <div class="rem-sub-hint">${st.rst > 0 ? `⭐ 本次獲得 ${st.rst} 顆複習獎勵星星！` : (left > 0 ? `目前錯題本還有 ${left} 題，點下方按鈕繼續重複練習！` : "繼續保持喔！")}</div>
+      </div>
+      <div>
+        ${left > 0 ? `<button class="big p" onclick="startRemReview()">📒 繼續重複練習錯題（剩 ${left} 題）</button>` : ""}
+        <button class="big" style="background:#f59e0b;color:#451a03" onclick="openShop()">🛒 去星空商店</button>
+        <button class="big b" onclick="openRemedialHub()">⬅ 回關卡選單</button>
+      </div>
+    `;
+    return;
+  }
+
+  const C = REM_CATS[st.catIdx];
+  const N = C.Q.length;
+  const ratio = st.ok / N;
+  const earnedSt = Math.round(10 * Math.max(0, (ratio - 0.5) / 0.5));
+  const oldSt = remSave.st[st.catIdx] || 0;
+  const newlyAdded = Math.max(0, earnedSt - oldSt);
+  if (earnedSt > oldSt) remSave.st[st.catIdx] = earnedSt;
+  if (st.score > (remSave.bs[st.catIdx] || 0)) remSave.bs[st.catIdx] = st.score;
+  if (newlyAdded > 0) addStars(newlyAdded);
+  else saveProgress();
+
+  const uniqWrong = [...new Set(st.wrong)];
+  $("remQuizView").innerHTML = `
+    <div class="rem-q-card">
+      <div style="font-size:68px">${ratio >= 0.85 ? "🏆" : (ratio >= 0.55 ? "🎖️" : "🌱")}</div>
+      <div style="font-size:42px;font-weight:700;color:#4c1d95">${st.ok} / ${N} 題答對</div>
+      <div class="rem-q-text">${renderSentenceZy(ratio >= 0.85 ? "太厲害了，你是國語小博士！" : (ratio >= 0.55 ? "表現很棒，繼續加油！" : "多練習幾次會越來越厲害！"), true)}</div>
+      <div class="rem-sub-hint">本關得分：${st.score} 分 ｜ 最高紀錄：${remSave.bs[st.catIdx]} 分</div>
+      <div style="margin-top:10px;font-size:21px;font-weight:700;color:#b45309">
+        ⭐ 本次表現：${earnedSt} 顆星（${newlyAdded > 0 ? `新增獲得 +${newlyAdded} 顆星！` : "已達目前最高星數，答對更多可再拿星星！"}）
+      </div>
+      ${uniqWrong.length ? `
+        <div style="margin-top:12px;padding-top:10px;border-top:2px dashed #e5e7eb">
+          <div style="font-size:18px;color:#6b7280;margin-bottom:6px">📒 已加入錯題本，建議立即重複練習：</div>
+          ${uniqWrong.map(w => `<span class="rev-tag">${renderSentenceZy(w, true)}</span>`).join("")}
+        </div>
+      ` : ""}
+    </div>
+    <div>
+      ${left > 0 ? `<button class="big p" onclick="startRemReview()">📒 立即練習錯題本（共 ${left} 題）</button>` : ""}
+      <button class="big" style="background:#ea580c" onclick="openLeaderboard()">🏆 登錄排行榜</button>
+      <button class="big g" onclick="startRemCat(${st.catIdx})">🔄 再挑戰一次</button>
+      <button class="big" style="background:#f59e0b;color:#451a03" onclick="openShop()">🛒 去星空商店</button>
+      <button class="big b" onclick="openRemedialHub()">⬅ 回關卡選單</button>
+    </div>
+  `;
+}
+
+// ========== 7. 單課認字遊樂園四步驟 ==========
+function openHub(lessonIdx) {
+  clearInterval(tk);
+  clearTimeout(nt);
+  phase = "";
+  curLessonIdx = lessonIdx;
+  const les = getLessons()[lessonIdx];
+  const semLabel = curSem === "1A" ? "一上" : "一下";
+  hideAllViews();
+  $("hub").hidden = false;
+  $("mainTitle").textContent = `🎈 《${les.title}》認字樂園`;
+  $("hubSub").textContent = `${DB[curPub].name}${semLabel}・${les.title}`;
+  $("hubTitle").textContent = `歡迎來到《${les.title}》國字遊樂園！`;
+  $("hubDesc").textContent = `跟著聲音和圖案，一起認識本課的 ${les.items.length} 個生字吧！`;
+  setBgmTrack("hub");
+}
+
+function setDiff(n, btn) {
+  memDiff = n;
+  document.querySelectorAll(".diff-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+}
+
+// 第一步：生字小卡複習
+let flashList = [], flashIdx = 0;
+function startFlash() {
+  flashList = getLessons()[curLessonIdx].items.map(([a, z, t, emo, w]) => ({ a, z, t, emo, w }));
+  flashIdx = 0;
+  hideAllViews();
+  $("flashView").hidden = false;
+  setBgmTrack("flash");
+  renderFlash();
+}
+function renderFlash() {
+  const item = flashList[flashIdx];
+  $("flashProgress").textContent = `第一步・生字小卡複習（第 ${flashIdx + 1} / ${flashList.length} 字）`;
+  $("flashMain").innerHTML = `<div class="zhuyin-box"><span class="flash-char">${item.a}</span>${renderZhuyinCol(item.z)}</div>`;
+  $("flashWord").innerHTML = `<span style="font-size:1.2em">${item.emo}</span><span>${item.w}</span>`;
+  speak(`${item.a}，${item.w}`);
+}
+function speakCurrentFlash() {
+  const item = flashList[flashIdx];
+  playTone("ok");
+  speak(`${item.a}，${item.w}`);
+}
+function prevFlash() {
+  flashIdx = (flashIdx - 1 + flashList.length) % flashList.length;
+  renderFlash();
+}
+function nextFlash() {
+  if (flashIdx === flashList.length - 1) {
+    addStars(1);
+    playTone("ok");
+  }
+  flashIdx = (flashIdx + 1) % flashList.length;
+  renderFlash();
+}
+
+// 第二步：翻牌配對樂
+let memCards = [], memOpen = [], memLock = false, memMatched = 0;
+function startMemory() {
+  const lesItems = getLessons()[curLessonIdx].items.map(([a, z, t, emo, w]) => ({ a, z, t, emo, w }));
+  const count = Math.min(memDiff, lesItems.length);
+  const picked = sh(lesItems).slice(0, count);
+  const deck = [];
+  picked.forEach((it, idx) => {
+    deck.push({ pairId: idx, kind: "hz", item: it });
+    deck.push({ pairId: idx, kind: "zy", item: it });
+  });
+  memCards = sh(deck);
+  memOpen = [];
+  memLock = false;
+  memMatched = 0;
+
+  hideAllViews();
+  $("memView").hidden = false;
+  setBgmTrack("memory");
+  const cols = count <= 4 ? 4 : (count <= 6 ? 4 : 5);
+  $("memGrid").style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+  renderMem();
+}
+function renderMem() {
+  const totalPairs = memCards.length / 2;
+  $("memStatus").textContent = `第二步・翻牌配對樂（已配對 ${memMatched} / ${totalPairs} 組）`;
+  $("memGrid").innerHTML = memCards.map((c, idx) => {
+    const isOpen = memOpen.includes(idx) || c.matched;
+    let inner = `<span style="font-size:32px;color:#0284c7">❓</span>`;
+    if (isOpen) {
+      if (c.kind === "hz") {
+        inner = `<span class="mem-front-hz">${c.item.a}</span>`;
+      } else {
+        inner = `<div class="mem-front-zy">${renderZhuyinCol(c.item.z)}<div style="text-align:left"><div>${c.item.emo}</div><div style="font-size:.75em">${c.item.w}</div></div></div>`;
+      }
+    }
+    return `<button class="mem-card ${isOpen ? "open" : ""} ${c.matched ? "matched" : ""}" onclick="flipMem(${idx})">${inner}</button>`;
+  }).join("");
+}
+function flipMem(idx) {
+  if (memLock || memCards[idx].matched || memOpen.includes(idx)) return;
+  memOpen.push(idx);
+  const curCard = memCards[idx];
+  speak(curCard.kind === "hz" ? curCard.item.a : curCard.item.w);
+  renderMem();
+
+  if (memOpen.length === 2) {
+    memLock = true;
+    const [i1, i2] = memOpen;
+    if (memCards[i1].pairId === memCards[i2].pairId) {
+      setTimeout(() => {
+        memCards[i1].matched = true;
+        memCards[i2].matched = true;
+        memOpen = [];
+        memLock = false;
+        memMatched++;
+        playTone("ok");
+        renderMem();
+        if (memMatched === memCards.length / 2) {
+          const reward = memDiff === 10 ? 3 : (memDiff === 6 ? 2 : 1);
+          addStars(reward);
+          $("memStatus").innerHTML = `🎉 全部配對成功！獲得 ${reward} 顆星星 ⭐ <button class="buy-btn" style="font-size:18px;margin-left:8px" onclick="openShop()">🛒 去星空商店換禮物</button>`;
+          speak("全部配對成功！");
+        }
+      }, 450);
+    } else {
+      setTimeout(() => {
+        playTone("no");
+        speak("沒關係");
+        memOpen = [];
+        memLock = false;
+        renderMem();
+      }, 900);
+    }
+  }
+}
+
+// 第三步：聽音找字挑戰（專屬保留隨機鼓勵語庫）
+let listenQueue = [], listenIdx = 0, listenCur = null, listenAnswered = false;
+function startListen() {
+  const lesItems = getLessons()[curLessonIdx].items.map(([a, z, t, emo, w]) => ({ a, z, t, emo, w }));
+  listenQueue = sh(lesItems);
+  listenIdx = 0;
+  hideAllViews();
+  $("listenView").hidden = false;
+  setBgmTrack("listen");
+  nextListenQ();
+}
+function nextListenQ() {
+  if (listenIdx >= listenQueue.length) {
+    $("listenProg").textContent = "🎉 本課聽音找字全部完成！";
+    $("listenHint").textContent = "你真是認字小達人！";
+    $("listenOpts").innerHTML = `<button class="big g" onclick="startListen()">🔄 再挑戰一次</button><button class="big" style="background:#f59e0b;color:#451a03" onclick="openShop()">🛒 去星空商店換禮物</button>`;
+    $("listenMsg").textContent = "";
+    playTone("ok");
+    speak("恭喜你，全部答對了！");
+    return;
+  }
+  listenCur = listenQueue[listenIdx];
+  listenAnswered = false;
+  $("listenProg").textContent = `第三步・聽音找字挑戰（第 ${listenIdx + 1} / ${listenQueue.length} 題）`;
+  $("listenHint").textContent = `提示詞語：「${listenCur.emo} ${listenCur.w}」的「${listenCur.a}」在哪裡？`;
+  $("listenMsg").textContent = "";
+
+  const pool = getAllSemPool().filter(x => x.a !== listenCur.a && x.z !== listenCur.z);
+  const distractors = [];
+  const seen = new Set([listenCur.a]);
+  for (const it of sh(pool)) {
+    if (!seen.has(it.a)) {
+      seen.add(it.a);
+      distractors.push(it.a);
+      if (distractors.length === 3) break;
+    }
+  }
+  const opts = sh([listenCur.a, ...distractors]);
+  $("listenOpts").innerHTML = opts.map(ch =>
+    `<button class="l-opt" onclick="pickListen(this,'${ch}')">${ch}</button>`
+  ).join("");
+
+  replayListen();
+}
+function replayListen() {
+  if (!listenCur) return;
+  speak(`請找出，${listenCur.w}，的，${listenCur.a}`);
+}
+function pickListen(btn, ch) {
+  if (listenAnswered) return;
+  if (ch === listenCur.a) {
+    listenAnswered = true;
+    btn.classList.add("ok");
+    playTone("ok");
+    addStars(1);
+    const praise = getRandomPraise();
+    $("listenMsg").textContent = `⭕ ${praise} 就是「${listenCur.a}」，獲得 1 顆星星 ⭐`;
+    speak(praise);
+    listenIdx++;
+    setTimeout(nextListenQ, 1450);
+  } else {
+    btn.classList.add("no");
+    btn.disabled = true;
+    playTone("no");
+    $("listenMsg").textContent = "💪 沒關係，再聽一次找找看喔！";
+    speak("沒關係");
+    setTimeout(() => {
+      if (!listenAnswered) replayListen();
+    }, 1100);
+  }
+}
+
+// 第四步：雙人炸彈對抗賽（題目在中央，左右各一個選字鍵盤＋可愛動物頭貼）
+const ANIMAL_AVATARS = ["🐶", "🐱"];
+const avatarHtml = p => `<div class="avatar-badge">${ANIMAL_AVATARS[p]}</div>`;
+let qs, idx, sc, cur, phase, done, tk, locked, nt;
+
+function batch(lessonIdx) {
+  const rawItems = getLessons()[lessonIdx].items.map(([a, z, t]) => ({ a, z, t }));
+  const types = sh(["word", "word", "word", "word", "zy", "zy", "zy", "hz", "hz", "hz"]);
+  return sh(rawItems).map((q, i) => ({ ...q, type: types[i % types.length] }));
+}
+
+function startBattle() {
+  sc = [0, 0];
+  idx = 0;
+  qs = batch(curLessonIdx);
+  $("win").hidden = true;
+  hideAllViews();
+  $("game").hidden = false;
+  setBgmTrack("battle");
+  ask();
+}
+
+function ask() {
+  clearInterval(tk);
+  clearTimeout(nt);
+  if (idx >= qs.length) qs.push(...batch(curLessonIdx));
+  cur = qs[idx];
+  idx++;
+
+  const semPool = getAllSemPool().filter(q => q.a !== cur.a && q.z !== cur.z);
+  const lessons = getLessons();
+  const semLabel = curSem === "1A" ? "一上" : "一下";
+
+  if (cur.type === "word") {
+    cur.ans = cur.a;
+    const uniqueChars = [];
+    const seen = new Set([cur.a]);
+    for (const item of sh(semPool)) {
+      if (!seen.has(item.a)) {
+        seen.add(item.a);
+        uniqueChars.push(item.a);
+        if (uniqueChars.length === 3) break;
+      }
+    }
+    cur.opts = sh([cur.a, ...uniqueChars]);
+    $("tag").textContent = "📝 詞語題・選出空格裡的國字";
+    $("word").innerHTML = cur.t.replace("＿", '<b class="blank">＿</b>');
+  } else if (cur.type === "zy") {
+    cur.ans = cur.z;
+    const uniqueZy = [...new Set(semPool.map(q => q.z))];
+    cur.opts = sh([cur.z, ...sh(uniqueZy).slice(0, 3)]);
+    $("tag").textContent = "🔤 注音題・這個字怎麼念？";
+    $("word").textContent = cur.a;
+  } else {
+    cur.ans = cur.a;
+    const uniqueChars = [];
+    const seenZ = new Set([cur.z]);
+    const seenA = new Set([cur.a]);
+    for (const item of sh(semPool)) {
+      if (!seenZ.has(item.z) && !seenA.has(item.a)) {
+        seenZ.add(item.z);
+        seenA.add(item.a);
+        uniqueChars.push(item.a);
+        if (uniqueChars.length === 3) break;
+      }
+    }
+    cur.opts = sh([cur.a, ...uniqueChars]);
+    $("tag").textContent = "🈶 國字題・哪一個字念這個注音？";
+    $("word").innerHTML = `<span class="zhuyin-box" style="font-size:1.25em">${renderZhuyinCol(cur.z)}</span>`;
+  }
+
+  locked = [false, false];
+  done = false;
+  phase = "think";
+  [0, 1].forEach(p => {
+    const stEl = $("st" + p);
+    stEl.className = "stage";
+    stEl.dataset.bombed = "";
+    stEl.innerHTML = '<div class="bomb">💣</div>' + avatarHtml(p);
+    stEl.parentElement.parentElement.classList.remove("boom-shake");
+  });
+  $("nextBtn").hidden = true;
+  $("s1").textContent = NAME[0] + " 小柴犬：" + sc[0] + " 分";
+  $("s2").textContent = NAME[1] + " 小貓咪：" + sc[1] + " 分";
+  $("rd").textContent = `${DB[curPub].name}${semLabel}・${lessons[curLessonIdx].title}（第 ${idx} 題）`;
+  $("msg").textContent = "請先看中間題目思考 5 秒！";
+  ["o1", "o2"].forEach(id => {
+    $(id).innerHTML = '<div class="hold">🤔 安靜思考中…<br>選字鍵盤馬上出現</div>';
+  });
+
+  let t = 5;
+  $("timer").textContent = "⏳ 思考倒數 " + t + " 秒";
+  tk = setInterval(() => {
+    t--;
+    if (t > 0) $("timer").textContent = "⏳ 思考倒數 " + t + " 秒";
+    else { clearInterval(tk); openOpts(); }
+  }, 1000);
+}
+
+function openOpts() {
+  phase = "answer";
+  ["o1", "o2"].forEach((id, p) => {
+    $(id).innerHTML = '<div class="opts">' + cur.opts.map((c, i) => {
+      const content = cur.type === "zy" ? renderZhuyinCol(c) : c;
+      return `<button class="opt ${cur.type === "zy" ? "zy" : ""}" data-p="${p}" data-i="${i}"><small>${(p ? KEY2 : KEY1)[i].toUpperCase()}</small>${content}</button>`;
+    }).join("") + "</div>";
+  });
+  document.querySelectorAll(".opt").forEach(b => {
+    b.onclick = () => pick(+b.dataset.p, +b.dataset.i);
+  });
+
+  let t = 10;
+  $("timer").textContent = "⚡ 搶答時間！剩 " + t + " 秒";
+  $("msg").textContent = "開始按鍵盤搶答！";
+  tk = setInterval(() => {
+    t--;
+    if (t > 0) $("timer").textContent = "⚡ 搶答時間！剩 " + t + " 秒";
+    else { clearInterval(tk); endRound(-1, "時間到，大炸彈轟炸兩位小動物！"); }
+  }, 1000);
+}
+
+function pick(p, i) {
+  if (phase !== "answer" || done || locked[p]) return;
+  const btn = document.querySelector(`.opt[data-p="${p}"][data-i="${i}"]`);
+  if (cur.opts[i] === cur.ans) {
+    playTone("ok");
+    btn.classList.add("ok");
+    sc[p]++;
+    addStars(1);
+    endRound(p, NAME[p] + " 答對了！+1 分 & +1 顆星 ⭐");
+  } else {
+    locked[p] = true;
+    btn.classList.add("no");
+    document.querySelectorAll(`.opt[data-p="${p}"]`).forEach(b => b.disabled = true);
+    bomb(p);
+    if (locked[0] && locked[1]) {
+      endRound(-1, "沒關係！兩人都被大炸彈轟炸啦！");
+    } else {
+      $("msg").textContent = NAME[p] + " 沒關係，被大炸彈炸到囉！";
+      speak("沒關係");
+    }
+  }
+}
+
+function bomb(p) {
+  const s = $("st" + p);
+  if (!s || s.dataset.bombed === "1") return;
+  s.dataset.bombed = "1";
+  s.classList.add("drop");
+  setTimeout(() => {
+    playTone("boom");
+    s.classList.add("burnt", "blast");
+    const panel = s.closest(".pl");
+    if (panel) {
+      panel.classList.remove("boom-shake");
+      void panel.offsetWidth;
+      panel.classList.add("boom-shake");
+    }
+  }, 420);
+}
+
+function endRound(w, text) {
+  if (done) return;
+  done = true;
+  phase = "over";
+  clearInterval(tk);
+  document.querySelectorAll(".opt").forEach(b => {
+    b.disabled = true;
+    if (cur.opts[+b.dataset.i] === cur.ans) b.classList.add("ok");
+  });
+
+  if (cur.type === "word") {
+    $("word").innerHTML = cur.t.replace("＿", `<span class="zhuyin-box" style="color:var(--ok)">${cur.a}${renderZhuyinCol(cur.z)}</span>`);
+  } else {
+    $("word").innerHTML = `<span class="zhuyin-box">${cur.a}${renderZhuyinCol(cur.z)}</span>`;
+  }
+
+  $("msg").textContent = text;
+  $("s1").textContent = NAME[0] + " 小柴犬：" + sc[0] + " 分";
+  $("s2").textContent = NAME[1] + " 小貓咪：" + sc[1] + " 分";
+  $("timer").textContent = "";
+
+  if (w < 0) {
+    bomb(0);
+    bomb(1);
+    speak("沒關係，答案是，" + cur.a);
+  } else {
+    bomb(1 - w);
+    speak(cur.a);
+  }
+
+  if (sc[0] >= 10 || sc[1] >= 10) { nt = setTimeout(showWin, 1800); return; }
+  nt = setTimeout(() => { $("nextBtn").hidden = false; }, 1100);
+}
+
+function nxt() {
+  if (phase !== "over" || $("nextBtn").hidden) return;
+  ask();
+}
+
+function showWin() {
+  clearTimeout(nt);
+  playTone("fanfare");
+  addStars(3);
+  const w = sc[0] === sc[1] ? 2 : sc[0] > sc[1] ? 0 : 1;
+  const lessons = getLessons();
+  const t = w === 2 ? "🤝 雙方平手！" : NAME[w] + " 獲勝過關！";
+  const conf = Array.from({ length: 30 }, () =>
+    `<span class="conf" style="left:${Math.random() * 100}%;animation-duration:${3 + Math.random() * 3}s;animation-delay:${-Math.random() * 5}s">${["🎉", "🎊", "✨", "⭐", "🏆"][(Math.random() * 5) | 0]}</span>`
+  ).join("");
+  const av = w === 2
+    ? `<div style="display:flex;gap:16px">${avatarHtml(0)}${avatarHtml(1)}</div>`
+    : avatarHtml(w);
+
+  $("win").className = "w" + w;
+  $("win").innerHTML = conf +
+    `<h2>${t}</h2>` +
+    `<div style="font-size:26px;font-weight:700">${lessons[curLessonIdx].title}　🐶 ${sc[0]} ： ${sc[1]} 🐱（過關加贈 3 顆星 ⭐）</div>` +
+    `<div style="margin:24px 0;transform:scale(1.4);display:flex;justify-content:center">${av}</div>` +
+    `<div>` +
+    `<button class="big g" onclick="$('win').hidden=true;openShop()">⭐ 去星空商店換禮物</button>` +
+    `<button class="big" style="background:#ea580c" onclick="$('win').hidden=true;openLeaderboard()">🏆 登錄排行榜</button>` +
+    `<button class="big" onclick="startBattle()">🔄 再玩一局</button>` +
+    `<button class="big b" onclick="$('win').hidden=true;openHub(curLessonIdx)">回本課遊樂園</button>` +
+    `</div>`;
+  $("win").hidden = false;
+}
+
+// ========== 🏆 單機前10名排行榜功能 ==========
+let lbRecords = [];
+try {
+  const savedLb = localStorage.getItem("g1_cn_leaderboard");
+  if (savedLb) lbRecords = JSON.parse(savedLb) || [];
+} catch (e) {}
+
+function getTotalPlayerPoints() {
+  const remBestSum = Object.values(remSave.bs || {}).reduce((a, b) => a + b, 0);
+  const ownedCount = Object.keys(unlockedItems || {}).length;
+  return stars * 10 + remBestSum + ownedCount * 25;
+}
+
+function openLeaderboard() {
+  const active = getActiveViewId();
+  if (active !== "lbView") prevViewId = active;
+  hideAllViews();
+  $("lbView").hidden = false;
+  $("lbCurStars").textContent = stars;
+  $("lbCurPts").textContent = getTotalPlayerPoints();
+  renderLeaderboard();
+}
+
+function closeLeaderboard() {
+  hideAllViews();
+  $(prevViewId).hidden = false;
+  if (prevViewId === "menu") updateHomeBadges();
+}
+
+function renderLeaderboard() {
+  const listEl = $("lbList");
+  if (!lbRecords.length) {
+    listEl.innerHTML = `<div style="padding:24px;color:#78716c;font-size:19px">🌟 目前還沒有紀錄，快輸入名字搶下第 1 名寶座吧！</div>`;
+    return;
+  }
+  const medals = ["🥇", "🥈", "🥉"];
+  listEl.innerHTML = lbRecords.slice(0, 10).map((r, i) => {
+    const cls = i === 0 ? "top1" : (i === 1 ? "top2" : (i === 2 ? "top3" : ""));
+    const rankStr = medals[i] || `第 ${i + 1} 名`;
+    return `<div class="lb-row ${cls}">
+      <div class="lb-rank">${rankStr}</div>
+      <div class="lb-name">${r.name}<span class="lb-meta">（⭐${r.stars}星・寶物${r.items}件・${r.date}）</span></div>
+      <div class="lb-score">${r.points} 分</div>
+    </div>`;
+  }).join("");
+}
+
+function submitLeaderboardScore() {
+  const rawName = ($("lbNameInput").value || "").trim() || "認字小勇士";
+  const safeName = rawName.replace(/[<>&"']/g, "");
+  const points = getTotalPlayerPoints();
+  const ownedCount = Object.keys(unlockedItems || {}).length;
+  const now = new Date();
+  const dateStr = `${now.getMonth() + 1}/${now.getDate()}`;
+
+  const existingIdx = lbRecords.findIndex(r => r.name === safeName);
+  const entry = { name: safeName, points, stars, items: ownedCount, date: dateStr };
+
+  if (existingIdx >= 0) {
+    if (points >= lbRecords[existingIdx].points) {
+      lbRecords[existingIdx] = entry;
+    } else {
+      lbRecords.push(entry);
+    }
+  } else {
+    lbRecords.push(entry);
+  }
+
+  lbRecords.sort((a, b) => b.points - a.points || b.stars - a.stars);
+  lbRecords = lbRecords.slice(0, 10);
+
+  try {
+    localStorage.setItem("g1_cn_leaderboard", JSON.stringify(lbRecords));
+  } catch (e) {}
+
+  playTone("fanfare");
+  speak(`太棒了，${safeName}，成功登錄排行榜`);
+  renderLeaderboard();
+}
+
+function clearLeaderboard() {
+  if (!lbRecords.length) return;
+  lbRecords = [];
+  try {
+    localStorage.removeItem("g1_cn_leaderboard");
+  } catch (e) {}
+  renderLeaderboard();
+}
+
+// ========== 8. 星空寶物兌換商店邏輯 ==========
+function openShop() {
+  const active = getActiveViewId();
+  if (active !== "shopView") prevViewId = active;
+  hideAllViews();
+  $("shopView").hidden = false;
+  setBgmTrack("shop");
+  renderShop();
+}
+
+function closeShop() {
+  hideAllViews();
+  $(prevViewId).hidden = false;
+  if (prevViewId === "menu") {
+    setBgmTrack("home");
+    updateHomeBadges();
+  } else if (prevViewId === "hub") {
+    setBgmTrack("hub");
+  } else if (prevViewId === "remHub") {
+    setBgmTrack("remHub");
+  } else if (prevViewId === "remQuizView") {
+    setBgmTrack("remQuiz");
+  } else if (prevViewId === "flashView") {
+    setBgmTrack("flash");
+  } else if (prevViewId === "memView") {
+    setBgmTrack("memory");
+  } else if (prevViewId === "listenView") {
+    setBgmTrack("listen");
+  } else if (prevViewId === "game") {
+    setBgmTrack("battle");
+  }
+}
+
+function setShopCat(catId) {
+  curShopCat = catId;
+  renderShop();
+}
+
+function renderShop() {
+  $("shopTabs").innerHTML = SHOP_DATA.map(cat => {
+    const owned = cat.items.filter(it => unlockedItems[it.id]).length;
+    return `<button class="shop-tab ${cat.id === curShopCat ? "active" : ""}" onclick="setShopCat('${cat.id}')">${cat.name} (${owned}/5)</button>`;
+  }).join("");
+
+  const cat = SHOP_DATA.find(c => c.id === curShopCat);
+  $("shopGrid").innerHTML = cat.items.map(it => {
+    const isOwned = !!unlockedItems[it.id];
+    const canBuy = stars >= it.cost;
+    return `<div class="item-card ${isOwned ? "unlocked" : "locked"}">
+      <div class="item-emoji">${it.emoji}</div>
+      <div class="item-name">${it.name}</div>
+      ${isOwned
+        ? `<button class="buy-btn" disabled>✅ 已擁有</button>`
+        : `<button class="buy-btn" ${canBuy ? "" : "disabled"} onclick="buyItem('${cat.id}','${it.id}')">⭐ ${it.cost} 顆星兌換</button>`
+      }
+    </div>`;
+  }).join("");
+
+  const allOwned = cat.items.every(it => unlockedItems[it.id]);
+  $("grandSlot").innerHTML = `
+    <div class="grand-box ${allOwned ? "unlocked" : "locked"}">
+      <div style="font-size:18px;font-weight:700;color:${allOwned ? "#b45309" : "#6b7280"}">
+        ${allOwned ? "✨ 已解鎖本館隱藏特殊大獎！ ✨" : "🔒 集滿上方 5 項商品即可解鎖隱藏特殊大獎"}
+      </div>
+      <div class="grand-emoji">${cat.special.emoji}</div>
+      <div style="font-size:24px;font-weight:700;color:#92400e">${cat.special.name}</div>
+      <div style="font-size:16px;color:#78350f;margin-top:4px">${cat.special.desc}</div>
+    </div>
+  `;
+}
+
+function buyItem(catId, itemId) {
+  const cat = SHOP_DATA.find(c => c.id === catId);
+  const item = cat.items.find(it => it.id === itemId);
+  if (!item || unlockedItems[itemId] || stars < item.cost) return;
+
+  stars -= item.cost;
+  unlockedItems[itemId] = true;
+  saveProgress();
+  renderShop();
+
+  const allOwnedNow = cat.items.every(it => unlockedItems[it.id]);
+  if (allOwnedNow) {
+    triggerGrandAward(cat);
+  } else {
+    playTone("ok");
+    speak(`恭喜獲得，${item.name}`);
+  }
+}
+
+function triggerGrandAward(cat) {
+  playTone("fanfare");
+  speak(`太厲害了！你集滿了${cat.name}，獲得特殊大獎，${cat.special.name}`);
+  $("awardConfetti").innerHTML = Array.from({ length: 42 }, () =>
+    `<span class="conf" style="left:${Math.random() * 100}%;animation-duration:${2.5 + Math.random() * 2.5}s;animation-delay:${-Math.random() * 4}s">${["🎉", "🎊", "✨", "⭐", "🏆", "👑", "💫"][(Math.random() * 7) | 0]}</span>`
+  ).join("");
+  $("awardEmoji").textContent = cat.special.emoji;
+  $("awardTitle").textContent = `🎉 恭喜解鎖特殊大獎：${cat.special.name}！`;
+  $("awardDesc").textContent = cat.special.desc;
+  $("awardOverlay").hidden = false;
+}
+
+// ========== 9. QR Code 功能 ==========
+function openQR() {
+  const curUrl = window.location.href.startsWith("http") ? window.location.href : "";
+  if (!$("qrInput").value && curUrl) $("qrInput").value = curUrl;
+  updateQR();
+  $("qrModal").hidden = false;
+}
+function updateQR() {
+  const val = $("qrInput").value.trim() || window.location.href;
+  $("qrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=10&data=${encodeURIComponent(val)}`;
+}
+async function downloadQR() {
+  try {
+    const res = await fetch($("qrImg").src);
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "一年級國語認字遊樂園_QRCODE.png";
+    a.click();
+    URL.revokeObjectURL(url);
+  } catch (e) {
+    window.open($("qrImg").src, "_blank");
+  }
+}
+
+// 鍵盤搶答支援
+document.addEventListener("keydown", e => {
+  if (phase === "over" && (e.key === "Enter" || e.key === " ")) {
+    e.preventDefault();
+    return nxt();
+  }
+  if (phase !== "answer") return;
+  const k = e.key.toLowerCase();
+  let i = KEY1.indexOf(k);
+  if (i >= 0) return pick(0, i);
+  i = KEY2.indexOf(k);
+  if (i >= 0) pick(1, i);
+});
+
+saveProgress();
+menu();
+</script>
+</body>
+</html>
